@@ -131,6 +131,31 @@ def test_inheritance_between_models():
     assert "inherit_from" not in cfg
 
 
+def test_inheritance_with_full_key():
+    c = IdealUniversalLLMConnector(
+        custom_models={
+            "acme:base": {
+                "families": {"text": "openai_compatible"},
+                "url_template": "https://api.acme.test/base",
+                "api_key_name": "openai",
+            },
+            "acme:child": {
+                "inherit_from": "acme:base",
+                "families": {"text": "openai_compatible"},
+            },
+        },
+        api_keys={"openai": "sk-test-key"},
+    )
+    cfg = c.resolve_model_config("acme", "child", "text")
+    assert cfg["url"] == "https://api.acme.test/base"
+
+
+def test_real_config_inheritance_moonshot_latest(connector):
+    child = connector.resolve_model_config("moonshot", "latest", "text")
+    parent = connector.resolve_model_config("moonshot", "kimi-k2.5", "text")
+    assert child["url"] == parent["url"]
+
+
 def test_family_missing_parser_rejected(connector):
     c = IdealUniversalLLMConnector(
         custom_families={

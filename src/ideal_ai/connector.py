@@ -395,15 +395,19 @@ class IdealUniversalLLMConnector:
         # Handle inheritance
         inherit = model_cfg.get("inherit_from")
         if inherit:
+            if ":" in inherit:
+                inherit_provider, inherit_model = inherit.split(":", 1)
+            else:
+                inherit_provider, inherit_model = provider, inherit
             try:
-                base_cfg = self.resolve_model_config(provider, inherit, modality)
+                base_cfg = self.resolve_model_config(inherit_provider, inherit_model, modality)
                 merged = {**base_cfg, **model_cfg}
                 merged.pop("inherit_from", None)
                 model_cfg = merged
             except RecursionError:
                 raise RecursionError(f"Circular dependency detected for '{key}'")
             except ValueError as e:
-                raise ValueError(f"Error inheriting from '{provider}:{inherit}' for '{key}': {e}")
+                raise ValueError(f"Error inheriting from '{inherit_provider}:{inherit_model}' for '{key}': {e}")
 
         # Apply family (based on modality)
         families_map = model_cfg.get("families", {})
@@ -422,7 +426,6 @@ class IdealUniversalLLMConnector:
         
         fam_cfg = self.families[family_name].copy()
         merged = {**fam_cfg, **model_cfg}
-        merged.pop("families", None)
         model_cfg = merged
 
         # Interpolate templates
