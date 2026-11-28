@@ -158,6 +158,42 @@ def test_real_config_inheritance_moonshot_latest(connector):
     assert child["api_model_name"] == "kimi-k2.6"
 
 
+LEGACY_MODEL_NAMES = [
+    ("moonshot", "kimi-k2.5", "kimi-k2.6"),
+    ("moonshot", "kimi-k2-0905-preview", "kimi-k2.6"),
+    ("moonshot", "moonshot-v1-8k-vision-preview", "kimi-k2.6"),
+    ("xiaomi", "mimo-v2.5", "mimo-v2.6-flash"),
+    ("xiaomi", "mimo-v2.5-pro", "mimo-v2.6-pro"),
+    ("baidu", "ernie-3.5", "ernie-4.0-8k"),
+    ("minimax", "MiniMax-M2", "MiniMax-M3"),
+    ("alibaba", "qwen3-max", "qwen-max"),
+]
+
+
+@pytest.mark.parametrize(
+    ("provider", "model_id", "expected_model"), LEGACY_MODEL_NAMES
+)
+def test_legacy_model_names_still_resolve(connector, provider, model_id, expected_model):
+    cfg = connector.resolve_model_config(provider, model_id, "text")
+    assert cfg["api_model_name"] == expected_model
+    for key in ("formatter", "caller", "parser"):
+        assert callable(cfg[key])
+
+
+def test_legacy_moonshot_alias_keeps_temperature(connector):
+    cfg = connector.resolve_model_config("moonshot", "kimi-k2.5", "text")
+    assert cfg["temperature"] == 1
+
+
+def test_legacy_aliases_keep_vision(connector):
+    for provider, model_id in [
+        ("moonshot", "moonshot-v1-8k-vision-preview"),
+        ("xiaomi", "mimo-v2.5"),
+    ]:
+        cfg = connector.resolve_model_config(provider, model_id, "vision")
+        assert callable(cfg["formatter"])
+
+
 def test_family_missing_parser_rejected(connector):
     c = IdealUniversalLLMConnector(
         custom_families={

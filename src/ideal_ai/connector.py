@@ -953,7 +953,7 @@ class IdealUniversalLLMConnector:
         """Format messages for Alibaba Qwen API."""
         messages = context.get("messages", [])
         return {
-            "model": context.get("model_id"),
+            "model": context.get("api_model_name", context.get("model_id")),
             "input": {"messages": messages},
             "parameters": {"temperature": context.get("temperature", 0.7)}
         }
@@ -1024,7 +1024,7 @@ class IdealUniversalLLMConnector:
                 })
 
         payload = {
-            "model": context.get("model_id"),
+            "model": context.get("api_model_name", context.get("model_id")),
             "messages": anthropic_messages,
             "max_tokens": context.get("max_tokens", 1024),
             "temperature": context.get("temperature", 0.7)
@@ -1113,7 +1113,7 @@ class IdealUniversalLLMConnector:
         }]
         
         return {
-            "model": context.get("model_id"),
+            "model": context.get("api_model_name", context.get("model_id")),
             "messages": messages,
             "temperature": context.get("temperature", 0.1)
         }
@@ -1154,7 +1154,7 @@ class IdealUniversalLLMConnector:
         ]
 
         payload = {
-            "model": context.get("model_id"),
+            "model": context.get("api_model_name", context.get("model_id")),
             "messages": [
                 {"role": "user", "content": user_content}
             ],
@@ -1173,7 +1173,7 @@ class IdealUniversalLLMConnector:
 
     def _format_for_openai_tts(self, **context) -> dict:
         """Format payload for OpenAI TTS API."""
-        model_name = context.get("model_id")
+        model_name = context.get("api_model_name", context.get("model_id"))
         
         payload = {
             "model": model_name,

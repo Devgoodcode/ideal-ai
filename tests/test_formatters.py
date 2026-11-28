@@ -29,6 +29,27 @@ MESSAGES = [
 ]
 
 
+def test_formatters_honor_api_model_name(fmt):
+    payload = fmt._format_for_openai_vision_style(
+        model_id="old-name", api_model_name="new-name", prompt="p", image_bytes=png_bytes()
+    )
+    assert payload["model"] == "new-name"
+
+    payload = fmt._format_for_anthropic(model_id="old-name", api_model_name="new-name", messages=MESSAGES)
+    assert payload["model"] == "new-name"
+
+    payload = fmt._format_for_anthropic_vision(
+        model_id="old-name", api_model_name="new-name", prompt="p", image_bytes=png_bytes()
+    )
+    assert payload["model"] == "new-name"
+
+    payload = fmt._format_for_openai_tts(model_id="old-name", api_model_name="new-name", text="hi")
+    assert payload["model"] == "new-name"
+
+    payload = fmt._format_for_qwen(model_id="old-name", api_model_name="new-name", messages=MESSAGES)
+    assert payload["model"] == "new-name"
+
+
 def test_format_for_openai_style(fmt):
     payload = fmt._format_for_openai_style(model_id="gpt-4o", messages=MESSAGES)
     assert payload["model"] == "gpt-4o"
