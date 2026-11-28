@@ -15,7 +15,9 @@ All notable changes to **ideal-ai** are documented in this file.
   - `openai:gpt-3.5-turbo` → `gpt-4o-mini` · `openai:dall-e-3` → `gpt-image-2`
   - `alibaba:qwen-turbo` → `qwen-flash` · `alibaba:qwen-image-max` → `qwen-image-3.0`
   - `deepseek:v3` → `deepseek-v4-flash` · `deepseek:r1` → `deepseek-v4-pro`
+- OpenRouter provider (`openrouter:auto`, `openrouter:google/gemma-4-31b-it:free`, `openrouter:openai/gpt-4o-mini`) and `openai:gpt-4o-mini` — budget-friendly learning path.
 - `CHANGELOG.md`, CI and Python-versions badges.
+- README (EN + 中文) refreshed as a student tutorial: current model lists, a "Learning on a Budget" section (free Ollama → near-free models → port to big models), the legacy-names alias table, a Logging section, and a Troubleshooting guide with real error messages.
 
 ### Changed
 

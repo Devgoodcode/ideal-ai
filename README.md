@@ -76,7 +76,7 @@ print(analysis["text"])
 # Image generation
 result = connector.invoke_image_generation(
     provider="openai",
-    model_id="dall-e-3",
+    model_id="gpt-image-2",
     prompt="A futuristic robot in a cyberpunk city"
 )
 # result["images"] contains base64 or URLs
@@ -89,22 +89,23 @@ The following providers are pre-registered in `config.json` for immediate use.
 
 | Provider | Text | Vision | Audio | Speech | Image Gen | Video Gen |
 |----------|:----:|:------:|:-----:|:------:|:---------:|:---------:|
-| **OpenAI** | ✅<br><small>gpt-4o, 3.5, 5</small> | ✅<br><small>gpt-4o, 5</small> | - | ✅<br><small>tts-1</small> | ✅<br><small>dall-e-3</small> | - |
-| **Google** | ✅<br><small>gemini-2.5</small> | ✅<br><small>gemini-2.5</small> | - | - | - | - |
-| **Anthropic** | ✅<br><small>claude-haiku-4.5</small> | ✅<br><small>claude-haiku-4.5</small> | - | - | - | - |
+| **OpenAI** | ✅<br><small>gpt-4o-mini, gpt-4o, gpt-5, 5.5, 6.2-sol</small> | ✅<br><small>gpt-4o-mini, gpt-4o, gpt-5.5</small> | - | ✅<br><small>tts-1</small> | ✅<br><small>gpt-image-2</small> | - |
+| **Google** | ✅<br><small>gemini-2.5-flash, gemini-4-neon</small> | ✅<br><small>gemini-2.5-flash, gemini-4-neon</small> | - | - | - | - |
+| **Anthropic** | ✅<br><small>claude-haiku-4-5, haiku-5-5, sonnet-5-5</small> | ✅<br><small>claude-haiku-5-5, sonnet-5-5</small> | - | - | - | - |
 | **Ollama** | ✅<br><small>llama3.2, r1, qwen3</small> | ✅<br><small>gemma3, llava, qwen3-vl</small> | - | - | ✅<br><small>flux2 (4b/9b), z-image</small> | - |
-| **Alibaba** | ✅<br><small>qwen3-max, plus, turbo, qwen3.6-35b</small> | ✅<br><small>qwen3.6-35b</small> | - | - | ✅<br><small>qwen-image-max</small> | ✅<br><small>wan2.1-2.5</small> |
+| **Alibaba** | ✅<br><small>qwen4-max, qwen-max, qwen-plus, qwen3.6-35b</small> | ✅<br><small>qwen3.6-35b</small> | - | - | ✅<br><small>qwen-image-3.0</small> | ✅<br><small>wan2.1-2.5</small> |
 | **Infomaniak** | ✅<br><small>apertus-70b, mixtral</small> | - | ✅<br><small>whisper</small> | - | ✅<br><small>flux-schnell</small> | - |
-| **DeepSeek** | ✅<br><small>V3, R1, V4-Pro, V4-Flash</small> | - | - | - | - | - |
-| **Moonshot** | ✅<br><small>kimi-k2.5</small> | ✅<br><small>kimi-vision</small> | - | - | - | - |
-| **Zhipu AI** | ✅<br><small>glm-4.7</small> | ✅<br><small>glm-4.7</small> | - | - | - | - |
-| **Baidu** | ✅<br><small>ernie-3.5, 4.0</small> | - | - | - | - | - |
+| **DeepSeek** | ✅<br><small>V4-Pro, V4-Flash</small> | - | - | - | - | - |
+| **Moonshot** | ✅<br><small>kimi-k2.6, kimi-k3, kimi-k3.1-pro</small> | ✅<br><small>kimi-k2.6</small> | - | - | - | - |
+| **Zhipu AI** | ✅<br><small>glm-4.7, glm-5.3, glm-5.4</small> | ✅<br><small>glm-4.7, glm-5.3, glm-5.4</small> | - | - | - | - |
+| **Baidu** | ✅<br><small>ernie-4.0-8k, ernie-5.1</small> | - | - | - | - | - |
 | **Perplexity** | ✅<br><small>sonar</small> | - | - | - | - | - |
 | **Hugging Face** | ✅<br><small>gpt-oss-120b</small> | - | - | - | - | - |
-| **MiniMax** | ✅<br><small>M2</small> | - | - | - | - | - |
+| **MiniMax** | ✅<br><small>MiniMax-M3</small> | - | - | - | - | - |
 | **Mistral** | ✅<br><small>Small 4</small> | - | - | - | - | - |
-| **xAI** | ✅<br><small>Grok 4</small> | - | - | - | - | - |
-| **Xiaomi** | ✅<br><small>MiMo-V2.5, V2.5-Pro</small> | ✅<br><small>MiMo-V2.5</small> | - | - | - | - |
+| **xAI** | ✅<br><small>Grok 4, Grok 4.7</small> | - | - | - | - | - |
+| **Xiaomi** | ✅<br><small>MiMo-V2.6-Flash, V2.6-Pro</small> | ✅<br><small>MiMo-V2.6-Flash, V2.6-Pro</small> | - | - | - | - |
+| **OpenRouter** | ✅<br><small>auto, 470+ models (incl. free)</small> | - | - | - | - | - |
 
 
 ## 📚 Advanced Usage
@@ -226,7 +227,7 @@ connector = IdealUniversalLLMConnector(api_keys={...})
 def chatbot_node(state):
     response = connector.invoke(
         provider="deepseek",       # Switch provider instantly!
-        model_id="deepseek-chat",
+        model_id="v4-flash",
         messages=state["messages"]
     )
     return {"messages": [response["text"]]}
@@ -397,6 +398,7 @@ INFOMANIAK_PRODUCT_ID=...
 MISTRAL_API_KEY=...
 XAI_API_KEY=...
 XIAOMI_API_KEY=...
+OPENROUTER_API_KEY=...
 OLLAMA_URL=http://localhost:11434
 ```
 
@@ -406,32 +408,33 @@ These models are pre-registered in `config.json` for immediate use.
 **Remember:** You are not limited to this list! You can inject **any** new model or provider at runtime.
 
 ### Text Generation
-- **OpenAI**: `gpt-4o`, `gpt-3.5-turbo`, `gpt-5`
-- **Google**: `gemini-2.5-flash`
-- **DeepSeek**: `V3` (deepseek-chat), `R1` (deepseek-reasoner), `V4-Pro`, `V4-Flash`
+- **OpenAI**: `gpt-4o-mini`, `gpt-4o`, `gpt-5`, `gpt-5.5`, `gpt-6.2-sol`
+- **Google**: `gemini-2.5-flash`, `gemini-4-neon`
+- **DeepSeek**: `V4-Pro`, `V4-Flash`
 - **Infomaniak**: `apertus-70b`, `mixtral`
-- **Anthropic**: `claude-haiku-4-5`
-- **Alibaba**: `qwen-turbo`, `qwen-plus`, `qwen3-max`, `qwen3.6-35b`
+- **Anthropic**: `claude-haiku-4-5`, `claude-haiku-5-5`, `claude-sonnet-5-5`
+- **Alibaba**: `qwen4-max`, `qwen-max`, `qwen-plus`, `qwen3.6-35b`
 - **Ollama**: `llama3.2`, `qwen3:30b`, `deepseek-r1:8b`, `mistral-small`
-- **Moonshot**: `kimi-k2.5`, `kimi-k2-0905-preview`
-- **Zhipu AI**: `glm-4.7`
-- **Baidu**: `ernie-3.5`, `ernie-4.0`
+- **Moonshot**: `kimi-k2.6`, `kimi-k3`, `kimi-k3.1-pro`
+- **Zhipu AI**: `glm-4.7`, `glm-5.3`, `glm-5.4`
+- **Baidu**: `ernie-4.0-8k`, `ernie-5.1`
 - **Perplexity**: `sonar`
 - **Hugging Face**: `gpt-oss-120b`
-- **MiniMax**: `MiniMax-M2`
+- **MiniMax**: `MiniMax-M3`
 - **Mistral**: `mistral-small-2603`
-- **xAI**: `grok-4-0709`
-- **Xiaomi**: `mimo-v2.5`, `mimo-v2.5-pro`
+- **xAI**: `grok-4-0709`, `grok-4.7`
+- **Xiaomi**: `mimo-v2.6-flash`, `mimo-v2.6-pro`
+- **OpenRouter**: `auto` (smart router), `google/gemma-4-31b-it:free`, `openai/gpt-4o-mini` — and 470+ more at runtime
 
 ### Vision/Multimodal
-- **OpenAI**: `gpt-4o`, `gpt-5`
-- **Google**: `gemini-2.5-flash`
-- **Anthropic**: `claude-haiku-4-5`
+- **OpenAI**: `gpt-4o-mini`, `gpt-4o`, `gpt-5.5`
+- **Google**: `gemini-2.5-flash`, `gemini-4-neon`
+- **Anthropic**: `claude-haiku-5-5`, `claude-sonnet-5-5`
 - **Ollama**: `llama3.2-vision`, `llava`, `qwen3-vl:30b`, `gemma3`
-- **Moonshot**: `kimi-vision` (moonshot-v1-8k-vision-preview)
-- **Zhipu**: `glm-4.7`
+- **Moonshot**: `kimi-k2.6`
+- **Zhipu**: `glm-4.7`, `glm-5.3`, `glm-5.4`
 - **Alibaba**: `qwen3.6-35b`
-- **Xiaomi**: `mimo-v2.5`
+- **Xiaomi**: `mimo-v2.6-flash`, `mimo-v2.6-pro`
 
 ### Audio Transcription (STT)
 - **Infomaniak**: `whisper`
@@ -440,13 +443,67 @@ These models are pre-registered in `config.json` for immediate use.
 - **OpenAI**: `tts-1`
 
 ### Image Generation
-- **OpenAI**: `dall-e-3`
+- **OpenAI**: `gpt-image-2`
 - **Infomaniak**: `flux-schnell`
-- **Alibaba**: `qwen-image-max`
+- **Alibaba**: `qwen-image-3.0`
 - **Ollama**: `flux2-klein:4b`, `flux2-klein:9b`, `z-image-turbo`
 
 ### Video Generation
 - **Alibaba**: `wan2.1-t2v-turbo`, `wan2.2-t2v-plus`, `wan2.5-t2v-preview`
+
+---
+
+## 💸 Learning on a Budget
+
+Ideal AI is built for a **test-cheap, port-later** workflow — perfect for students and classrooms:
+
+1. **100% free**: run models locally with **Ollama** (`ollama:llama3.2`, `ollama:gemma3:12b`, image generation with `ollama:x/flux2-klein:4b`) — no key, no bill.
+2. **Near-free cloud**: small models cost almost nothing — `openai:gpt-4o-mini`, `google:gemini-2.5-flash`, `deepseek:v4-flash`, `xiaomi:mimo-v2.6-flash` — and truly **free models** via OpenRouter (`openrouter:google/gemma-4-31b-it:free`).
+3. **Port to big models later**: your code only changes the `model_id` — the call stays identical.
+
+```python
+# Learning: near-free model
+response = connector.invoke("openai", "gpt-4o-mini", messages)
+
+# Production: powerful model — same code, different name
+response = connector.invoke("openai", "gpt-6.2-sol", messages)
+```
+
+## 🔁 Legacy Model Names (Backward Compatible)
+
+Old model names keep working — they are **aliases** pointing to current models, so code written against earlier releases never breaks:
+
+| Legacy name (still works) | Actual model used |
+|---|---|
+| `moonshot:kimi-k2.5`, `kimi-k2-0905-preview`, `moonshot-v1-8k-vision-preview` | `kimi-k2.6` |
+| `xiaomi:mimo-v2.5` / `mimo-v2.5-pro` | `mimo-v2.6-flash` / `mimo-v2.6-pro` |
+| `openai:gpt-3.5-turbo` / `openai:dall-e-3` | `gpt-4o-mini` / `gpt-image-2` |
+| `alibaba:qwen-turbo` / `qwen-image-max` / `qwen3-max` | `qwen-flash` / `qwen-image-3.0` / `qwen-max` |
+| `deepseek:v3` / `deepseek:r1` | `deepseek-v4-flash` / `deepseek-v4-pro` |
+| `baidu:ernie-3.5` · `minimax:MiniMax-M2` | `ernie-4.0-8k` · `MiniMax-M3` |
+
+## 🪵 Logging (silent by default)
+
+The connector is **silent by default** — no surprise prints. Details go to the standard Python journal:
+
+```python
+import logging
+
+logging.basicConfig(level=logging.INFO)   # image save/download confirmations
+logging.basicConfig(level=logging.DEBUG)  # full technical detail
+```
+
+For raw payloads and API responses, use `debug=True` on any call (see Debugging below).
+
+## 🩺 Troubleshooting
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `No configuration found for 'x:y'` | The model is not in the catalog | Use a name from the lists above, or inject it with `custom_models` |
+| HTTP `401` / `402` / `429` | **Account** problem at the provider (no credits, quota exceeded) | Recharge / check the provider's console — the connector is working |
+| HTTP `404` + "model not found" | The model name was retired by the provider | Check the provider's `/models` list; legacy names above are aliased automatically |
+| `invalid temperature` (or "deprecated") | Some models restrict `temperature` (Kimi = `1`, Claude 5.x = none) | Built-in cards already handle it; for custom cards set `"temperature": 1` or `null` |
+| `The selected size is invalid` (image gen) | Providers restrict image sizes (e.g. flux-schnell: `1024x1024`, `1792x1024`, `1024x1792`) | Use one of the accepted sizes |
 
 ---
 

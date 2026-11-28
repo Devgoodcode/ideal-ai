@@ -73,7 +73,7 @@ print(analysis["text"])
 # 图片生成
 result = connector.invoke_image_generation(
     provider="alibaba",
-    model_id="qwen-image-max",
+    model_id="qwen-image-3.0",
     prompt="一个未来感十足的机器人行走在赛博朋克城市中"
 )
 # result["images"] 包含 base64 或 URL
@@ -88,22 +88,23 @@ result = connector.invoke_image_generation(
 
 | 提供商 (Provider) | 文本 (Text) | 视觉 / 多模态 (Vision) | 音频 STT (Audio) | 语音合成 TTS (Speech) | 图片生成 (Image Gen) | 视频生成 (Video Gen) |
 |-------------------|:----------:|:----------------------:|:----------------:|:---------------------:|:--------------------:|:--------------------:|
-| **OpenAI**        | ✅<br><small>gpt-4o, 3.5, 5</small> | ✅<br><small>gpt-4o, 5</small> | - | ✅<br><small>tts-1</small> | ✅<br><small>dall-e-3</small> | - |
-| **Google**        | ✅<br><small>gemini-2.5</small> | ✅<br><small>gemini-2.5</small> | - | - | - | - |
-| **Anthropic**     | ✅<br><small>claude-haiku-4.5</small> | ✅<br><small>claude-haiku-4-5</small> | - | - | - | - |
+| **OpenAI**        | ✅<br><small>gpt-4o-mini, gpt-4o, gpt-5, 5.5, 6.2-sol</small> | ✅<br><small>gpt-4o-mini, gpt-4o, gpt-5.5</small> | - | ✅<br><small>tts-1</small> | ✅<br><small>gpt-image-2</small> | - |
+| **Google**        | ✅<br><small>gemini-2.5-flash, gemini-4-neon</small> | ✅<br><small>gemini-2.5-flash, gemini-4-neon</small> | - | - | - | - |
+| **Anthropic**     | ✅<br><small>claude-haiku-4-5, haiku-5-5, sonnet-5-5</small> | ✅<br><small>claude-haiku-5-5, sonnet-5-5</small> | - | - | - | - |
 | **Ollama**        | ✅<br><small>llama3.2, r1, qwen3</small> | ✅<br><small>gemma3, llava, qwen3-vl</small> | - | - | ✅<br><small>flux2 (4b/9b), z-image</small> | - |
-| **Alibaba**       | ✅<br><small>qwen3-max, plus, turbo, qwen3.6-35b</small> | ✅<br><small>qwen3.6-35b</small> | - | - | ✅<br><small>qwen-image-max</small> | ✅<br><small>wan2.1-2.5</small> |
+| **Alibaba**       | ✅<br><small>qwen4-max, qwen-max, qwen-plus, qwen3.6-35b</small> | ✅<br><small>qwen3.6-35b</small> | - | - | ✅<br><small>qwen-image-3.0</small> | ✅<br><small>wan2.1-2.5</small> |
 | **Infomaniak**    | ✅<br><small>apertus-70b, mixtral</small> | - | ✅<br><small>whisper</small> | - | ✅<br><small>flux-schnell</small> | - |
-| **DeepSeek**      | ✅<br><small>V3, R1, V4-Pro, V4-Flash</small> | - | - | - | - | - |
-| **Moonshot**      | ✅<br><small>kimi-k2.5</small> | ✅<br><small>kimi-vision</small> | - | - | - | - |
-| **Zhipu AI**      | ✅<br><small>glm-4.7</small> | ✅<br><small>glm-4.7</small> | - | - | - | - |
-| **Baidu**         | ✅<br><small>ernie-3.5, 4.0</small> | - | - | - | - | - |
+| **DeepSeek**      | ✅<br><small>V4-Pro, V4-Flash</small> | - | - | - | - | - |
+| **Moonshot**      | ✅<br><small>kimi-k2.6, kimi-k3, kimi-k3.1-pro</small> | ✅<br><small>kimi-k2.6</small> | - | - | - | - |
+| **Zhipu AI**      | ✅<br><small>glm-4.7, glm-5.3, glm-5.4</small> | ✅<br><small>glm-4.7, glm-5.3, glm-5.4</small> | - | - | - | - |
+| **Baidu**         | ✅<br><small>ernie-4.0-8k, ernie-5.1</small> | - | - | - | - | - |
 | **Perplexity**    | ✅<br><small>sonar</small> | - | - | - | - | - |
 | **Hugging Face**  | ✅<br><small>gpt-oss-120b</small> | - | - | - | - | - |
-| **MiniMax**       | ✅<br><small>M2</small> | - | - | - | - | - |
+| **MiniMax**       | ✅<br><small>MiniMax-M3</small> | - | - | - | - | - |
 | **Mistral**       | ✅<br><small>Small 4</small> | - | - | - | - | - |
-| **xAI**           | ✅<br><small>Grok 4</small> | - | - | - | - | - |
-| **Xiaomi**        | ✅<br><small>MiMo-V2.5, V2.5-Pro</small> | ✅<br><small>MiMo-V2.5</small> | - | - | - | - |
+| **xAI**           | ✅<br><small>Grok 4, Grok 4.7</small> | - | - | - | - | - |
+| **Xiaomi**        | ✅<br><small>MiMo-V2.6-Flash, V2.6-Pro</small> | ✅<br><small>MiMo-V2.6-Flash, V2.6-Pro</small> | - | - | - | - |
+| **OpenRouter**    | ✅<br><small>auto、470+ 模型（含免费）</small> | - | - | - | - | - |
 
 ## 📚 高级用法 
 
@@ -195,6 +196,7 @@ ZHIPU_API_KEY=...
 # 其他厂商
 MISTRAL_API_KEY=...
 XAI_API_KEY=...
+OPENROUTER_API_KEY=...
 INFOMANIAK_AI_TOKEN=...
 INFOMANIAK_PRODUCT_ID=...
 
@@ -374,6 +376,60 @@ response = connector.invoke(
     debug=True  # 显示原始 API 调用和响应
 )
 ```
+
+---
+
+## 💸 低成本学习（学生与课堂的理想选择）
+
+Ideal AI 的设计遵循 **「先用便宜的模型测试，之后再迁移到大模型」** 的工作流——非常适合学生和教学场景：
+
+1. **完全免费**：用 **Ollama** 在本地运行模型（`ollama:llama3.2`、`ollama:gemma3:12b`，图片生成用 `ollama:x/flux2-klein:4b`）——无需密钥，零费用。
+2. **几乎免费的云端模型**：小模型花费极低——`openai:gpt-4o-mini`、`google:gemini-2.5-flash`、`deepseek:v4-flash`、`xiaomi:mimo-v2.6-flash`——以及通过 OpenRouter 使用**完全免费的模型**（`openrouter:google/gemma-4-31b-it:free`）。
+3. **之后迁移到大模型**：代码只需更改 `model_id`——调用方式完全相同。
+
+```python
+# 学习阶段：几乎免费的小模型
+response = connector.invoke("openai", "gpt-4o-mini", messages)
+
+# 生产环境：强大的大模型——代码相同，只是换了名字
+response = connector.invoke("openai", "gpt-6.2-sol", messages)
+```
+
+## 🔁 旧版模型名称（完全向后兼容）
+
+旧的模型名称依然可用——它们是**别名（alias）**，指向当前的模型，因此基于旧版本编写的代码永远不会中断：
+
+| 旧名称（仍可用） | 实际使用的模型 |
+|---|---|
+| `moonshot:kimi-k2.5`、`kimi-k2-0905-preview`、`moonshot-v1-8k-vision-preview` | `kimi-k2.6` |
+| `xiaomi:mimo-v2.5` / `mimo-v2.5-pro` | `mimo-v2.6-flash` / `mimo-v2.6-pro` |
+| `openai:gpt-3.5-turbo` / `openai:dall-e-3` | `gpt-4o-mini` / `gpt-image-2` |
+| `alibaba:qwen-turbo` / `qwen-image-max` / `qwen3-max` | `qwen-flash` / `qwen-image-3.0` / `qwen-max` |
+| `deepseek:v3` / `deepseek:r1` | `deepseek-v4-flash` / `deepseek-v4-pro` |
+| `baidu:ernie-3.5` · `minimax:MiniMax-M2` | `ernie-4.0-8k` · `MiniMax-M3` |
+
+## 🪵 日志（默认静默）
+
+连接器**默认静默**——不会意外打印信息。详细信息进入标准 Python 日志：
+
+```python
+import logging
+
+logging.basicConfig(level=logging.INFO)   # 图片保存/下载确认
+logging.basicConfig(level=logging.DEBUG)  # 完整技术细节
+```
+
+如需查看原始请求负载和 API 响应，请在任意调用中使用 `debug=True`（见上文「调试模式」）。
+
+## 🩺 疑难排解
+
+| 现象 | 原因 | 解决方法 |
+|---|---|---|
+| `No configuration found for 'x:y'` | 模型不在目录中 | 使用上表中的名称，或用 `custom_models` 注入 |
+| HTTP `401` / `402` / `429` | 服务商**账号**问题（余额不足、配额用尽） | 充值 / 检查服务商控制台——连接器本身工作正常 |
+| HTTP `404` + "model not found" | 服务商已下线该模型名称 | 查看服务商的 `/models` 列表；上文的旧名称已自动做别名 |
+| `invalid temperature`（或 "deprecated"） | 部分模型限制 `temperature`（Kimi = `1`，Claude 5.x = 不接受） | 内置卡片已处理；自定义卡片请设 `"temperature": 1` 或 `null` |
+| `The selected size is invalid`（图片生成） | 服务商限制图片尺寸（如 flux-schnell：`1024x1024`、`1792x1024`、`1024x1792`） | 使用可接受的尺寸 |
 
 ---
 
