@@ -1,4 +1,4 @@
-# 🔌 Ideal AI - 通用 LLM 连接器
+# 🔌 Ideal AI - 通用 Python LLM 连接器
 
 > **一个连接器，适配所有模型**
 
@@ -7,6 +7,8 @@ Ideal AI 是一个生产级的开源 **Python LLM 连接器**，为**文本、�
 通过一个统一接口，轻松实现**本地模型（Ollama）与云端模型（OpenAI / DeepSeek / Qwen 等）之间的无缝切换**，特别适合需要多模型路由、混合部署的团队。
 
 [![PyPI version](https://img.shields.io/pypi/v/ideal-ai.svg)](https://pypi.org/project/ideal-ai/)
+[![CI](https://github.com/Devgoodcode/ideal-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Devgoodcode/ideal-ai/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/pypi/pyversions/ideal-ai.svg)](https://pypi.org/project/ideal-ai/)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Devgoodcode/ideal-ai/blob/main/examples/demo_ideal_universal_connector.ipynb)
 [![Hugging Face Spaces](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Spaces-blue)](https://huggingface.co/spaces/Idealcom/ideal-ai-llm-connector-demo)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)

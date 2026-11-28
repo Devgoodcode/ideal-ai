@@ -1,4 +1,4 @@
-# Ideal AI - Universal LLM Connector
+# Ideal AI - Universal Python LLM Connector
 # Machine-Readable Specification for AI Agents
 # License: Apache 2.0 (100% Free & Commercial Use Allowed)
 # Package: pip install ideal-ai

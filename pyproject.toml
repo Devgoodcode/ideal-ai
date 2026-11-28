@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "ideal-ai"
 version = "0.3.2"
-description = "The Universal Python LLM Connector. Unified API for ChatGPT, Ollama, DeepSeek, Gemini & Qwen. Native Multimodal support (Text, Vision, Audio, Video) for building AI Agents. 100% Open Source."
+description = "Universal Python LLM Connector — one API for OpenAI ChatGPT, Google Gemini, Anthropic Claude, DeepSeek, Qwen, Ollama & 15+ providers. Multimodal (text, vision, audio, video, TTS, image generation) with native smolagents support. Lightweight, made to be studied, 100% open source."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"

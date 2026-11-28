@@ -1,4 +1,4 @@
-# 🔌 Ideal AI - Universal LLM Connector
+# 🔌 Ideal AI - Universal Python LLM Connector
 
 > **One Connector to Rule Them All**
 
@@ -7,6 +7,8 @@ A production-ready, Open Source **Python LLM Connector** providing a unified int
 Features **dynamic model injection** (add new providers at runtime without code changes) and native support for **Smolagents** & **LangChain** workflows.
 
 [![PyPI version](https://img.shields.io/pypi/v/ideal-ai.svg)](https://pypi.org/project/ideal-ai/)
+[![CI](https://github.com/Devgoodcode/ideal-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Devgoodcode/ideal-ai/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/pypi/pyversions/ideal-ai.svg)](https://pypi.org/project/ideal-ai/)
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Devgoodcode/ideal-ai/blob/main/examples/demo_ideal_universal_connector.ipynb)
 [![Hugging Face Spaces](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Spaces-blue)](https://huggingface.co/spaces/Idealcom/ideal-ai-llm-connector-demo)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
