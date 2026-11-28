@@ -42,10 +42,12 @@ from io import BytesIO
 from pathlib import Path
 from typing import List, Union, Any, Callable, Dict, Optional
 
+logger = logging.getLogger(__name__)
+
 try:
     from PIL import Image as PILImage
 except ImportError:
-    print("Warning: PIL (Pillow) is not installed. Image utilities will not work.")
+    logger.debug("PIL (Pillow) is not installed. Image utilities will not work.")
     PILImage = None
 
 try:
@@ -559,7 +561,7 @@ class IdealUniversalLLMConnector:
                 parsed_text = active_parser(raw_response)
                 return {"text": parsed_text, "raw": raw_response}
             except Exception as e:
-                print(f"⚠️ [DEBUG INVOKE] Custom parser failed: {e}. Trying default parser.")
+                self.logger.debug(f"Custom parser failed for {key}: {e}. Trying default parser.")
 
         # Use default parser
         try:
@@ -572,7 +574,7 @@ class IdealUniversalLLMConnector:
                 print(f"⚠️ [DEBUG INVOKE] Default parser returned None.")
 
         except Exception as e:
-            print(f"❌ [DEBUG INVOKE] Default parser failed: {e}")
+            self.logger.debug(f"Default parser failed for {key}: {e}")
 
         # Guided error message
         error_msg = (
@@ -652,7 +654,7 @@ class IdealUniversalLLMConnector:
         try:
             config = self.resolve_model_config(provider, model_id, modality="vision")
         except (ValueError, KeyError) as e:
-            print(f"❌ [DEBUG INVOKE_IMAGE] Configuration error: {e}")
+            self.logger.debug(f"Configuration error for {provider}:{model_id}: {e}")
             raise e
 
         formatter = config["formatter"]
@@ -709,9 +711,9 @@ class IdealUniversalLLMConnector:
         try:
             config = self.resolve_model_config(provider, model_id, modality="audio")
         except (ValueError, KeyError) as e:
-            print(f"❌ [DEBUG INVOKE_AUDIO] Configuration error: {e}")
+            self.logger.debug(f"Configuration error for {provider}:{model_id}: {e}")
             raise e
-        
+
         formatter = config["formatter"]
         caller = config["caller"]
         parser = config["parser"]
@@ -766,7 +768,7 @@ class IdealUniversalLLMConnector:
         try:
             config = self.resolve_model_config(provider, model_id, modality="speech_gen")
         except (ValueError, KeyError) as e:
-            print(f"❌ [DEBUG SPEECH_GEN] Configuration error: {e}")
+            self.logger.debug(f"Configuration error for {provider}:{model_id}: {e}")
             raise e
 
         formatter = config["formatter"]
@@ -828,7 +830,7 @@ class IdealUniversalLLMConnector:
         try:
             config = self.resolve_model_config(provider, model_id, modality="image_gen")
         except (ValueError, KeyError) as e:
-            print(f"❌ [DEBUG IMAGE_GEN] Configuration error: {e}")
+            self.logger.debug(f"Configuration error for {provider}:{model_id}: {e}")
             raise e
 
         formatter = config["formatter"]
@@ -887,7 +889,7 @@ class IdealUniversalLLMConnector:
         try:
             config = self.resolve_model_config(provider, model_id, modality="video_gen")
         except (ValueError, KeyError) as e:
-            print(f"❌ [DEBUG VIDEO_GEN] Configuration error: {e}")
+            self.logger.debug(f"Configuration error for {provider}:{model_id}: {e}")
             raise e
 
         formatter = config["formatter"]
@@ -1319,7 +1321,7 @@ class IdealUniversalLLMConnector:
         try:
             response.raise_for_status()
         except requests.exceptions.HTTPError as e:
-            print(f"❌ [DEBUG CALLER] HTTP error {e.response.status_code} for {url}: {e.response.text}")
+            self.logger.debug(f"HTTP error {e.response.status_code} for {url}: {e.response.text}")
             raise e
             
         return response.json()
@@ -1370,9 +1372,9 @@ class IdealUniversalLLMConnector:
         except requests.exceptions.HTTPError as e:
             try:
                 error_details = response.json()
-                print(f"❌ [DEBUG CALLER BINARY] HTTP error {e.response.status_code}: {error_details}")
+                self.logger.debug(f"HTTP error {e.response.status_code}: {error_details}")
             except json.JSONDecodeError:
-                print(f"❌ [DEBUG CALLER BINARY] HTTP error {e.response.status_code}: {e.response.text[:100]}...")
+                self.logger.debug(f"HTTP error {e.response.status_code}: {e.response.text[:100]}...")
             raise e
             
         return response.content
@@ -1802,7 +1804,7 @@ class IdealUniversalLLMConnector:
                 converted_messages.append({"role": final_role, "content": final_content})
             
             except Exception as e:
-                print(f"⚠️ Warning: Message conversion failed: {e}")
+                self.logger.debug(f"Message conversion failed: {e}")
                 converted_messages.append({"role": "user", "content": str(msg)})
 
         return converted_messages
@@ -1898,19 +1900,19 @@ class IdealUniversalLLMConnector:
             True if successful, False otherwise
         """
         if not PILImage:
-            print("❌ Error: PIL (Pillow) library required to save images.")
+            logger.debug("PIL (Pillow) library required to save images.")
             return False
         try:
             if ',' in b64_string:
                 b64_string = b64_string.split(',', 1)[-1]
-                
+
             img_data = base64.b64decode(b64_string)
             img = PILImage.open(BytesIO(img_data))
             img.save(output_path)
-            print(f"✅ Image saved to: {output_path}")
+            logger.info(f"Image saved to: {output_path}")
             return True
         except Exception as e:
-            print(f"❌ Error saving base64 image: {e}")
+            logger.debug(f"Error saving base64 image: {e}")
             return False
 
     @staticmethod
@@ -1930,10 +1932,10 @@ class IdealUniversalLLMConnector:
             response.raise_for_status()
             with open(output_path, "wb") as f:
                 f.write(response.content)
-            print(f"✅ Image downloaded to: {output_path}")
+            logger.info(f"Image downloaded to: {output_path}")
             return True
         except Exception as e:
-            print(f"❌ Error downloading image: {e}")
+            logger.debug(f"Error downloading image: {e}")
             return False
 
 
