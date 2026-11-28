@@ -1,0 +1,161 @@
+import pytest
+
+import ideal_ai
+from ideal_ai import IdealSmolagentsWrapper, IdealUniversalLLMConnector
+
+
+def test_package_exports():
+    assert isinstance(ideal_ai.__version__, str) and ideal_ai.__version__
+    assert IdealUniversalLLMConnector is not None
+    assert IdealSmolagentsWrapper is not None
+
+
+def test_connector_loads_default_config(connector):
+    assert len(connector.default_families) > 0
+    assert len(connector.default_model_configs) > 0
+
+
+def test_resolve_openai_text(connector):
+    cfg = connector.resolve_model_config("openai", "gpt-4o", "text")
+
+    assert cfg["url"] == "https://api.openai.com/v1/chat/completions"
+    assert cfg["headers"]["Authorization"] == "Bearer sk-test-key"
+    assert cfg["api_key"] == "sk-test-key"
+    for key in ("formatter", "caller", "parser"):
+        assert callable(cfg[key])
+
+
+def test_resolve_vision_uses_vision_family(connector):
+    cfg = connector.resolve_model_config("openai", "gpt-4o", "vision")
+    assert callable(cfg["formatter"])
+    assert cfg["url"] == "https://api.openai.com/v1/chat/completions"
+
+
+def test_resolve_infomaniak_interpolates_product_id(connector):
+    cfg = connector.resolve_model_config("infomaniak", "mixtral", "text")
+    assert cfg["url"] == "https://api.infomaniak.com/1/ai/1234/openai/chat/completions"
+
+
+def test_resolve_ollama_uses_ollama_url():
+    c = IdealUniversalLLMConnector(ollama_url="http://myhost:11434/")
+    cfg = c.resolve_model_config("ollama", "llama3.2", "text")
+    assert cfg["url"] == "http://myhost:11434/api/chat"
+
+
+def test_resolve_unknown_model_raises(connector):
+    with pytest.raises(ValueError, match="No configuration found"):
+        connector.resolve_model_config("acme", "nope", "text")
+
+
+def test_resolve_unsupported_modality_raises(connector):
+    with pytest.raises(ValueError, match="does not support modality"):
+        connector.resolve_model_config("openai", "tts-1", "text")
+
+
+def test_resolve_unknown_family_raises():
+    c = IdealUniversalLLMConnector(
+        custom_models={"acme:chat": {"families": {"text": "no_such_family"}}}
+    )
+    with pytest.raises(ValueError, match="Unknown family"):
+        c.resolve_model_config("acme", "chat", "text")
+
+
+def test_resolve_missing_template_variable_raises():
+    c = IdealUniversalLLMConnector(
+        custom_models={
+            "acme:chat": {
+                "families": {"text": "openai_compatible"},
+                "url_template": "https://api.acme.test/$missing_var",
+            }
+        }
+    )
+    with pytest.raises(ValueError, match="Missing template variable"):
+        c.resolve_model_config("acme", "chat", "text")
+
+
+def test_custom_model_registered_at_construction():
+    c = IdealUniversalLLMConnector(
+        api_keys={"acme": "acme-key"},
+        custom_models={
+            "acme:chat": {
+                "families": {"text": "openai_compatible"},
+                "url_template": "https://api.acme.test/chat",
+                "api_key_name": "acme",
+            }
+        },
+    )
+    cfg = c.resolve_model_config("acme", "chat", "text")
+    assert cfg["url"] == "https://api.acme.test/chat"
+    assert cfg["headers"]["Authorization"] == "Bearer acme-key"
+
+
+def test_register_model_at_runtime(connector):
+    connector.register_model(
+        "acme:fast",
+        {
+            "families": {"text": "openai_compatible"},
+            "url_template": "https://api.acme.test/fast",
+            "api_key_name": "openai",
+        },
+    )
+    cfg = connector.resolve_model_config("acme", "fast", "text")
+    assert cfg["url"] == "https://api.acme.test/fast"
+
+
+def test_alias_resolution(connector):
+    connector.register_alias("openai:gpt-4", "openai:gpt-4o")
+    cfg = connector.resolve_model_config("openai", "gpt-4", "text")
+    assert cfg["url"] == "https://api.openai.com/v1/chat/completions"
+
+
+def test_malformed_alias_target_raises(connector):
+    connector.register_alias("openai:gpt-4", "nocolon")
+    with pytest.raises(ValueError, match="malformed key"):
+        connector.resolve_model_config("openai", "gpt-4", "text")
+
+
+def test_inheritance_between_models():
+    c = IdealUniversalLLMConnector(
+        custom_models={
+            "acme:base": {
+                "families": {"text": "openai_compatible"},
+                "url_template": "https://api.acme.test/base",
+                "api_key_name": "openai",
+            },
+            "acme:child": {"inherit_from": "base", "families": {"text": "openai_compatible"}},
+        },
+        api_keys={"openai": "sk-test-key"},
+    )
+    cfg = c.resolve_model_config("acme", "child", "text")
+    assert cfg["url"] == "https://api.acme.test/base"
+    assert "inherit_from" not in cfg
+
+
+def test_family_missing_parser_rejected(connector):
+    c = IdealUniversalLLMConnector(
+        custom_families={
+            "broken_text": {
+                "formatter": connector._format_for_openai_style,
+                "caller": connector._call_http_post,
+            }
+        },
+        custom_models={"acme:broken": {"families": {"text": "broken_text"}}},
+    )
+    with pytest.raises(ValueError, match="'parser' is missing"):
+        c.resolve_model_config("acme", "broken", "text")
+
+
+def test_resolution_is_cached(connector):
+    cfg = connector.resolve_model_config("openai", "gpt-4o", "text")
+    assert connector.resolve_model_config("openai", "gpt-4o", "text") is cfg
+
+
+def test_list_available_families(connector):
+    grouped = connector.list_available_families()
+    assert "openai_compatible" in grouped["text"]
+    assert "openai_vision_compatible" in grouped["vision"]
+
+    detailed = connector.list_available_families(include_models=True)
+    family_data = detailed["text"]["openai_compatible"]
+    model_names = [m["model"] if isinstance(m, dict) else m for m in family_data["models"]]
+    assert "openai:gpt-4o" in model_names
