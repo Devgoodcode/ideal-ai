@@ -323,14 +323,23 @@ class AIService:
 
 ## 🧪 运行示例
 
-查看 `examples/` 文件夹中的完整示例：
+查看 [`examples/`](https://github.com/Devgoodcode/ideal-ai/tree/main/examples) 文件夹获取完整演示。
 
+**一键运行（推荐）：**
+
+[![在 Colab 中打开](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Devgoodcode/ideal-ai/blob/main/examples/demo_ideal_universal_connector.ipynb)
+
+**或在 GitHub 上查看 Notebook：**
+[📓 demo_ideal_universal_connector.ipynb](https://github.com/Devgoodcode/ideal-ai/blob/main/examples/demo_ideal_universal_connector.ipynb)
+
+**或克隆仓库后在本地运行：**
 ```bash
-# 打开演示 Notebook
+git clone https://github.com/Devgoodcode/ideal-ai.git
+cd ideal-ai
 jupyter notebook examples/demo_ideal_universal_connector.ipynb
 ```
 
-演示 Notebook 涵盖 **13 项综合功能**，按结构化、循序渐进的顺序展示：
+演示 Notebook 按结构化、递进的顺序涵盖了 **13 项综合功能**：
 
 | 步骤 | 功能 | 说明 |
 |------|------|------|

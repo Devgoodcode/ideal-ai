@@ -346,12 +346,22 @@ pip install dist/ideal_ai-*.whl
 
 ## 🧪 Running Examples
 
-Check the `examples/` folder for comprehensive demos:
+Check the [`examples/`](https://github.com/Devgoodcode/ideal-ai/tree/main/examples) folder for comprehensive demos.
 
+**Run in one click (recommended):**
+
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Devgoodcode/ideal-ai/blob/main/examples/demo_ideal_universal_connector.ipynb)
+
+**Or view the notebook on GitHub:**
+[📓 demo_ideal_universal_connector.ipynb](https://github.com/Devgoodcode/ideal-ai/blob/main/examples/demo_ideal_universal_connector.ipynb)
+
+**Or run locally after cloning this repo:**
 ```bash
-# Open demo notebook
+git clone https://github.com/Devgoodcode/ideal-ai.git
+cd ideal-ai
 jupyter notebook examples/demo_ideal_universal_connector.ipynb
 ```
+
 The demo notebook covers **13 comprehensive capabilities** in a structured, progressive order:
 
 | Step | Feature | Description |
