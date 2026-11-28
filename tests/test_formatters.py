@@ -50,6 +50,20 @@ def test_formatters_honor_api_model_name(fmt):
     assert payload["model"] == "new-name"
 
 
+def test_anthropic_formatters_omit_temperature_when_null(fmt):
+    payload = fmt._format_for_anthropic(model_id="claude-x", messages=MESSAGES, temperature=None)
+    assert "temperature" not in payload
+    assert payload["max_tokens"] == 1024
+
+    payload = fmt._format_for_anthropic(model_id="claude-x", messages=MESSAGES)
+    assert payload["temperature"] == 0.7
+
+    payload = fmt._format_for_anthropic_vision(
+        model_id="claude-x", prompt="p", image_bytes=png_bytes(), temperature=None
+    )
+    assert "temperature" not in payload
+
+
 def test_format_for_openai_style(fmt):
     payload = fmt._format_for_openai_style(model_id="gpt-4o", messages=MESSAGES)
     assert payload["model"] == "gpt-4o"

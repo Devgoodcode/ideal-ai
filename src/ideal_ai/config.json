@@ -149,16 +149,12 @@
   "models": {
     
     "deepseek:v3": {
-      "api_key_name": "deepseek",
-      "families": { "text": "openai_compatible" },
-      "url_template": "https://api.deepseek.com/chat/completions",
-      "api_model_name": "deepseek-chat"
+      "inherit_from": "deepseek:v4-flash",
+      "api_model_name": "deepseek-v4-flash"
     },
     "deepseek:r1": {
-      "api_key_name": "deepseek",
-      "families": { "text": "openai_compatible" },
-      "url_template": "https://api.deepseek.com/chat/completions",
-      "api_model_name": "deepseek-reasoner"
+      "inherit_from": "deepseek:v4-pro",
+      "api_model_name": "deepseek-v4-pro"
     }, 
     "deepseek:v4-pro": {
       "api_key_name": "deepseek",
@@ -183,6 +179,12 @@
       "families": { "text": "openai_compatible" },
       "url_template": "https://api.x.ai/v1/chat/completions",
       "api_model_name": "grok-4-0709"
+    },
+    "xai:grok-4.7": {
+      "api_key_name": "xai",
+      "families": { "text": "openai_compatible" },
+      "url_template": "https://api.x.ai/v1/chat/completions",
+      "api_model_name": "grok-4.7"
     },
     "alibaba:qwen3.6-35b": {
       "api_key_name": "alibaba",
@@ -217,6 +219,12 @@
         "text": "google_sdk_text",
         "vision": "google_sdk_vision" }
     },
+    "google:gemini-4-neon": {
+      "api_key_name": "google",
+      "families": {
+        "text": "google_sdk_text",
+        "vision": "google_sdk_vision" }
+    },
     "openai:gpt-4o": {
       "api_key_name": "openai",
       "families": {
@@ -226,11 +234,28 @@
       "url_template": "https://api.openai.com/v1/chat/completions"
     },
     "openai:gpt-3.5-turbo": {
-      "api_key_name": "openai",
-      "families": { "text": "openai_compatible" },
-      "url_template": "https://api.openai.com/v1/chat/completions"
+      "inherit_from": "openai:gpt-4o",
+      "api_model_name": "gpt-4o-mini"
     },
     "openai:gpt-5": {
+      "api_key_name": "openai",
+      "families": {
+        "text": "openai_compatible",
+        "vision": "openai_vision_compatible"
+      },
+      "url_template": "https://api.openai.com/v1/chat/completions",
+      "temperature": 1.0
+    },
+    "openai:gpt-5.5": {
+      "api_key_name": "openai",
+      "families": {
+        "text": "openai_compatible",
+        "vision": "openai_vision_compatible"
+      },
+      "url_template": "https://api.openai.com/v1/chat/completions",
+      "temperature": 1.0
+    },
+    "openai:gpt-6.2-sol": {
       "api_key_name": "openai",
       "families": {
         "text": "openai_compatible",
@@ -244,12 +269,23 @@
       "families": { "speech_gen": "openai_tts_api" },
       "url_template": "https://api.openai.com/v1/audio/speech"
     },
-    "openai:dall-e-3": {
+    "openai:gpt-image-2": {
       "api_key_name": "openai",
       "families": { "image_gen": "openai_image_gen_api" },
-      "url_template": "https://api.openai.com/v1/images/generations"
+      "url_template": "https://api.openai.com/v1/images/generations",
+      "api_model_name": "gpt-image-2"
+    },
+    "openai:dall-e-3": {
+      "inherit_from": "openai:gpt-image-2",
+      "api_model_name": "gpt-image-2"
     },
     "moonshot:kimi-k3": {
+      "api_key_name": "moonshot",
+      "families": { "text": "openai_compatible" },
+      "url_template": "https://api.moonshot.ai/v1/chat/completions",
+      "temperature": 1
+    },
+    "moonshot:kimi-k3.1-pro": {
       "api_key_name": "moonshot",
       "families": { "text": "openai_compatible" },
       "url_template": "https://api.moonshot.ai/v1/chat/completions",
@@ -305,6 +341,24 @@
       "url_template": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
       "api_model_name": "glm-4.7"
     },
+    "zhipu:glm-5.4": {
+      "api_key_name": "zhipu",
+      "families": {
+        "text": "openai_compatible",
+        "vision": "openai_vision_compatible"
+      },
+      "url_template": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+      "api_model_name": "glm-5.4"
+    },
+    "zhipu:glm-5.3": {
+      "api_key_name": "zhipu",
+      "families": {
+        "text": "openai_compatible",
+        "vision": "openai_vision_compatible"
+      },
+      "url_template": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+      "api_model_name": "glm-5.3"
+    },
     "minimax:MiniMax-M3": {
       "api_key_name": "minimax",
       "families": { "text": "openai_compatible" },
@@ -337,8 +391,8 @@
       "api_model_name": "mimo-v2.6-pro"
     },
     "alibaba:qwen-turbo": {
-      "api_key_name": "alibaba",
-      "families": { "text": "alibaba_api" }
+      "inherit_from": "alibaba:qwen-plus",
+      "api_model_name": "qwen-flash"
     },
     "alibaba:qwen-plus": {
       "api_key_name": "alibaba",
@@ -356,11 +410,21 @@
       "inherit_from": "alibaba:qwen-max",
       "api_model_name": "qwen-max"
     },
+    "alibaba:qwen4-max": {
+      "api_key_name": "alibaba",
+      "families": { "text": "openai_compatible" },
+      "url_template": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions",
+      "api_model_name": "qwen4-max"
+    },
 
-    "alibaba:qwen-image-max": {
+    "alibaba:qwen-image-3.0": {
       "api_key_name": "alibaba",
       "families": { "image_gen": "alibaba_qwen_image_gen_max" },
-      "api_model_name": "qwen-image-max"
+      "api_model_name": "qwen-image-3.0"
+    },
+    "alibaba:qwen-image-max": {
+      "inherit_from": "alibaba:qwen-image-3.0",
+      "api_model_name": "qwen-image-3.0"
     },
 
     "alibaba:wan2.2-t2v-plus": {
@@ -450,6 +514,22 @@
     },
     "anthropic:claude-haiku-4-5": {
       "inherit_from": "anthropic:claude-haiku-4-5-20251001"
+    },
+    "anthropic:claude-haiku-5-5": {
+      "api_key_name": "anthropic",
+      "families": {
+        "text": "anthropic_api",
+        "vision": "anthropic_vision_api"
+      },
+      "temperature": null
+    },
+    "anthropic:claude-sonnet-5-5": {
+      "api_key_name": "anthropic",
+      "families": {
+        "text": "anthropic_api",
+        "vision": "anthropic_vision_api"
+      },
+      "temperature": null
     }
   }
 }

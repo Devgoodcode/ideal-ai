@@ -1026,9 +1026,12 @@ class IdealUniversalLLMConnector:
         payload = {
             "model": context.get("api_model_name", context.get("model_id")),
             "messages": anthropic_messages,
-            "max_tokens": context.get("max_tokens", 1024),
-            "temperature": context.get("temperature", 0.7)
+            "max_tokens": context.get("max_tokens", 1024)
         }
+
+        temperature = context.get("temperature", 0.7)
+        if temperature is not None:
+            payload["temperature"] = temperature
         
         if system_prompt:
             payload["system"] = system_prompt
@@ -1158,9 +1161,12 @@ class IdealUniversalLLMConnector:
             "messages": [
                 {"role": "user", "content": user_content}
             ],
-            "max_tokens": context.get("max_tokens", 1024),
-            "temperature": context.get("temperature", 0.7)
+            "max_tokens": context.get("max_tokens", 1024)
         }
+
+        temperature = context.get("temperature", 0.7)
+        if temperature is not None:
+            payload["temperature"] = temperature
         
         return payload
 

@@ -159,23 +159,56 @@ def test_real_config_inheritance_moonshot_latest(connector):
 
 
 LEGACY_MODEL_NAMES = [
-    ("moonshot", "kimi-k2.5", "kimi-k2.6"),
-    ("moonshot", "kimi-k2-0905-preview", "kimi-k2.6"),
-    ("moonshot", "moonshot-v1-8k-vision-preview", "kimi-k2.6"),
-    ("xiaomi", "mimo-v2.5", "mimo-v2.6-flash"),
-    ("xiaomi", "mimo-v2.5-pro", "mimo-v2.6-pro"),
-    ("baidu", "ernie-3.5", "ernie-4.0-8k"),
-    ("minimax", "MiniMax-M2", "MiniMax-M3"),
-    ("alibaba", "qwen3-max", "qwen-max"),
+    ("moonshot", "kimi-k2.5", "text", "kimi-k2.6"),
+    ("moonshot", "kimi-k2-0905-preview", "text", "kimi-k2.6"),
+    ("moonshot", "moonshot-v1-8k-vision-preview", "text", "kimi-k2.6"),
+    ("xiaomi", "mimo-v2.5", "text", "mimo-v2.6-flash"),
+    ("xiaomi", "mimo-v2.5-pro", "text", "mimo-v2.6-pro"),
+    ("baidu", "ernie-3.5", "text", "ernie-4.0-8k"),
+    ("minimax", "MiniMax-M2", "text", "MiniMax-M3"),
+    ("alibaba", "qwen3-max", "text", "qwen-max"),
+    ("openai", "gpt-3.5-turbo", "text", "gpt-4o-mini"),
+    ("openai", "dall-e-3", "image_gen", "gpt-image-2"),
+    ("alibaba", "qwen-turbo", "text", "qwen-flash"),
+    ("alibaba", "qwen-image-max", "image_gen", "qwen-image-3.0"),
+    ("deepseek", "v3", "text", "deepseek-v4-flash"),
+    ("deepseek", "r1", "text", "deepseek-v4-pro"),
 ]
 
 
 @pytest.mark.parametrize(
-    ("provider", "model_id", "expected_model"), LEGACY_MODEL_NAMES
+    ("provider", "model_id", "modality", "expected_model"), LEGACY_MODEL_NAMES
 )
-def test_legacy_model_names_still_resolve(connector, provider, model_id, expected_model):
-    cfg = connector.resolve_model_config(provider, model_id, "text")
+def test_legacy_model_names_still_resolve(connector, provider, model_id, modality, expected_model):
+    cfg = connector.resolve_model_config(provider, model_id, modality)
     assert cfg["api_model_name"] == expected_model
+    for key in ("formatter", "caller", "parser"):
+        assert callable(cfg[key])
+
+
+CURRENT_MODEL_CARDS = [
+    ("google", "gemini-4-neon", "text"),
+    ("google", "gemini-4-neon", "vision"),
+    ("anthropic", "claude-haiku-5-5", "text"),
+    ("anthropic", "claude-sonnet-5-5", "text"),
+    ("anthropic", "claude-sonnet-5-5", "vision"),
+    ("moonshot", "kimi-k3.1-pro", "text"),
+    ("alibaba", "qwen4-max", "text"),
+    ("alibaba", "qwen-image-3.0", "image_gen"),
+    ("zhipu", "glm-5.4", "text"),
+    ("zhipu", "glm-5.4", "vision"),
+    ("zhipu", "glm-5.3", "text"),
+    ("zhipu", "glm-5.3", "vision"),
+    ("openai", "gpt-5.5", "text"),
+    ("openai", "gpt-6.2-sol", "text"),
+    ("openai", "gpt-image-2", "image_gen"),
+    ("xai", "grok-4.7", "text"),
+]
+
+
+@pytest.mark.parametrize(("provider", "model_id", "modality"), CURRENT_MODEL_CARDS)
+def test_current_model_cards_resolve(connector, provider, model_id, modality):
+    cfg = connector.resolve_model_config(provider, model_id, modality)
     for key in ("formatter", "caller", "parser"):
         assert callable(cfg[key])
 
