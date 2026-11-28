@@ -49,6 +49,7 @@ venv.bak/
 *.avi
 examples/assets/*.m4a
 examples/assets/*.mp4
+examples/generated_image.png
 
 # ============================================================================
 # IDE & Editor Settings
