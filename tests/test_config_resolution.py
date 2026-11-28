@@ -202,7 +202,11 @@ CURRENT_MODEL_CARDS = [
     ("openai", "gpt-5.5", "text"),
     ("openai", "gpt-6.2-sol", "text"),
     ("openai", "gpt-image-2", "image_gen"),
+    ("openai", "gpt-4o-mini", "text"),
     ("xai", "grok-4.7", "text"),
+    ("openrouter", "auto", "text"),
+    ("openrouter", "google/gemma-4-31b-it:free", "text"),
+    ("openrouter", "openai/gpt-4o-mini", "text"),
 ]
 
 

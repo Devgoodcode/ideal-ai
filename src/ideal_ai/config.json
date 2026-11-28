@@ -233,8 +233,16 @@
       },
       "url_template": "https://api.openai.com/v1/chat/completions"
     },
+    "openai:gpt-4o-mini": {
+      "api_key_name": "openai",
+      "families": {
+        "text": "openai_compatible",
+        "vision": "openai_vision_compatible"
+      },
+      "url_template": "https://api.openai.com/v1/chat/completions"
+    },
     "openai:gpt-3.5-turbo": {
-      "inherit_from": "openai:gpt-4o",
+      "inherit_from": "openai:gpt-4o-mini",
       "api_model_name": "gpt-4o-mini"
     },
     "openai:gpt-5": {
@@ -506,6 +514,24 @@
       "families": { "text": "openai_compatible" },
       "url_template": "https://router.huggingface.co/v1/chat/completions",
       "api_model_name": "openai/gpt-oss-120b:fastest"
+    },
+    "openrouter:auto": {
+      "api_key_name": "openrouter",
+      "families": { "text": "openai_compatible" },
+      "url_template": "https://openrouter.ai/api/v1/chat/completions",
+      "api_model_name": "openrouter/auto"
+    },
+    "openrouter:google/gemma-4-31b-it:free": {
+      "api_key_name": "openrouter",
+      "families": { "text": "openai_compatible" },
+      "url_template": "https://openrouter.ai/api/v1/chat/completions",
+      "api_model_name": "google/gemma-4-31b-it:free"
+    },
+    "openrouter:openai/gpt-4o-mini": {
+      "api_key_name": "openrouter",
+      "families": { "text": "openai_compatible" },
+      "url_template": "https://openrouter.ai/api/v1/chat/completions",
+      "api_model_name": "openai/gpt-4o-mini"
     },
     "anthropic:claude-haiku-4-5-20251001": {
       "api_key_name": "anthropic",
