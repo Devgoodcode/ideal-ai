@@ -152,8 +152,10 @@ def test_inheritance_with_full_key():
 
 def test_real_config_inheritance_moonshot_latest(connector):
     child = connector.resolve_model_config("moonshot", "latest", "text")
-    parent = connector.resolve_model_config("moonshot", "kimi-k2.5", "text")
+    parent = connector.resolve_model_config("moonshot", "kimi-k2.6", "text")
     assert child["url"] == parent["url"]
+    assert child["temperature"] == 1
+    assert child["api_model_name"] == "kimi-k2.6"
 
 
 def test_family_missing_parser_rejected(connector):

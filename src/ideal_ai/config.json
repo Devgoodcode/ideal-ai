@@ -249,32 +249,30 @@
       "families": { "image_gen": "openai_image_gen_api" },
       "url_template": "https://api.openai.com/v1/images/generations"
     },
-    "moonshot:kimi-k2-0905-preview": {
+    "moonshot:kimi-k3": {
       "api_key_name": "moonshot",
       "families": { "text": "openai_compatible" },
-      "url_template": "https://api.moonshot.ai/v1/chat/completions"
+      "url_template": "https://api.moonshot.ai/v1/chat/completions",
+      "temperature": 1
     },
-    "moonshot:kimi-k2.5": {
-      "api_key_name": "moonshot",
-      "families": { "text": "openai_compatible" },
-      "url_template": "https://api.moonshot.ai/v1/chat/completions"
-    },
-    "moonshot:latest": {
-      "inherit_from": "moonshot:kimi-k2.5"
-    },
-    "moonshot:moonshot-v1-8k-vision-preview": {
+    "moonshot:kimi-k2.6": {
       "api_key_name": "moonshot",
       "families": {
         "text": "openai_compatible",
         "vision": "openai_vision_compatible"
       },
-      "url_template": "https://api.moonshot.ai/v1/chat/completions"
+      "url_template": "https://api.moonshot.ai/v1/chat/completions",
+      "temperature": 1
     },
-    "baidu:ernie-3.5": {
+    "moonshot:latest": {
+      "inherit_from": "moonshot:kimi-k2.6",
+      "api_model_name": "kimi-k2.6"
+    },
+    "baidu:ernie-5.1": {
       "api_key_name": "baidu",
       "families": { "text": "openai_compatible" },
       "url_template": "https://aistudio.baidu.com/llm/lmapi/v3/chat/completions",
-      "api_model_name": "ernie-3.5-8k"
+      "api_model_name": "ernie-5.1"
     },
     "baidu:ernie-4.0": {
       "api_key_name": "baidu",
@@ -291,24 +289,24 @@
       "url_template": "https://open.bigmodel.cn/api/paas/v4/chat/completions",
       "api_model_name": "glm-4.7"
     },
-    "minimax:MiniMax-M2": {
+    "minimax:MiniMax-M3": {
       "api_key_name": "minimax",
       "families": { "text": "openai_compatible" },
       "url_template": "https://api.minimax.io/v1/chat/completions",
       "parser": "_parse_minimax_clean"
     },
 
-    "xiaomi:mimo-v2.5-pro": {
+    "xiaomi:mimo-v2.6-pro": {
       "api_key_name": "xiaomi",
-      "families": { "text": "openai_compatible" },
-      "api_model_name": "mimo-v2.5-pro",
+      "families": { "text": "openai_compatible", "vision": "openai_vision_compatible" },
+      "api_model_name": "mimo-v2.6-pro",
       "url_template": "https://api.xiaomimimo.com/v1/chat/completions"
     },
-    "xiaomi:mimo-v2.5": {
-        "api_key_name": "xiaomi",
-        "families": { "text": "openai_compatible", "vision": "openai_vision_compatible" },
-        "api_model_name": "mimo-v2.5",
-        "url_template": "https://api.xiaomimimo.com/v1/chat/completions"
+    "xiaomi:mimo-v2.6-flash": {
+      "api_key_name": "xiaomi",
+      "families": { "text": "openai_compatible" },
+      "api_model_name": "mimo-v2.6-flash",
+      "url_template": "https://api.xiaomimimo.com/v1/chat/completions"
     },
     "alibaba:qwen-turbo": {
       "api_key_name": "alibaba",
@@ -320,11 +318,11 @@
       "url_template": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions",
       "api_model_name": "qwen-plus"
     },
-    "alibaba:qwen3-max": {
+    "alibaba:qwen-max": {
       "api_key_name": "alibaba",
       "families": { "text": "openai_compatible" },
       "url_template": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1/chat/completions",
-      "api_model_name": "qwen3-max"
+      "api_model_name": "qwen-max"
     },
 
     "alibaba:qwen-image-max": {
