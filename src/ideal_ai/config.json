@@ -527,6 +527,12 @@
       "url_template": "https://openrouter.ai/api/v1/chat/completions",
       "api_model_name": "google/gemma-4-31b-it:free"
     },
+    "openrouter:nvidia/nemotron-3.5-lightning:free": {
+      "api_key_name": "openrouter",
+      "families": { "text": "openai_compatible" },
+      "url_template": "https://openrouter.ai/api/v1/chat/completions",
+      "api_model_name": "nvidia/nemotron-3.5-lightning:free"
+    },
     "openrouter:openai/gpt-4o-mini": {
       "api_key_name": "openrouter",
       "families": { "text": "openai_compatible" },

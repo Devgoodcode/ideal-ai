@@ -206,6 +206,7 @@ CURRENT_MODEL_CARDS = [
     ("xai", "grok-4.7", "text"),
     ("openrouter", "auto", "text"),
     ("openrouter", "google/gemma-4-31b-it:free", "text"),
+    ("openrouter", "nvidia/nemotron-3.5-lightning:free", "text"),
     ("openrouter", "openai/gpt-4o-mini", "text"),
 ]
 

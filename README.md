@@ -458,7 +458,7 @@ These models are pre-registered in `config.json` for immediate use.
 Ideal AI is built for a **test-cheap, port-later** workflow — perfect for students and classrooms:
 
 1. **100% free**: run models locally with **Ollama** (`ollama:llama3.2`, `ollama:gemma3:12b`, image generation with `ollama:x/flux2-klein:4b`) — no key, no bill.
-2. **Near-free cloud**: small models cost almost nothing — `openai:gpt-4o-mini`, `google:gemini-2.5-flash`, `deepseek:v4-flash`, `xiaomi:mimo-v2.6-flash` — and truly **free models** via OpenRouter (`openrouter:google/gemma-4-31b-it:free`).
+2. **Near-free cloud**: small models cost almost nothing — `openai:gpt-4o-mini`, `google:gemini-2.5-flash`, `deepseek:v4-flash`, `xiaomi:mimo-v2.6-flash` — and truly **free models** via OpenRouter (`openrouter:nvidia/nemotron-3.5-lightning:free`, `openrouter:google/gemma-4-31b-it:free`).
 3. **Port to big models later**: your code only changes the `model_id` — the call stays identical.
 
 ```python

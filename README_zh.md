@@ -384,7 +384,7 @@ response = connector.invoke(
 Ideal AI 的设计遵循 **「先用便宜的模型测试，之后再迁移到大模型」** 的工作流——非常适合学生和教学场景：
 
 1. **完全免费**：用 **Ollama** 在本地运行模型（`ollama:llama3.2`、`ollama:gemma3:12b`，图片生成用 `ollama:x/flux2-klein:4b`）——无需密钥，零费用。
-2. **几乎免费的云端模型**：小模型花费极低——`openai:gpt-4o-mini`、`google:gemini-2.5-flash`、`deepseek:v4-flash`、`xiaomi:mimo-v2.6-flash`——以及通过 OpenRouter 使用**完全免费的模型**（`openrouter:google/gemma-4-31b-it:free`）。
+2. **几乎免费的云端模型**：小模型花费极低——`openai:gpt-4o-mini`、`google:gemini-2.5-flash`、`deepseek:v4-flash`、`xiaomi:mimo-v2.6-flash`——以及通过 OpenRouter 使用**完全免费的模型**（`openrouter:nvidia/nemotron-3.5-lightning:free`、`openrouter:google/gemma-4-31b-it:free`）。
 3. **之后迁移到大模型**：代码只需更改 `model_id`——调用方式完全相同。
 
 ```python
