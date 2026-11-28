@@ -28,6 +28,7 @@ All notable changes to **ideal-ai** are documented in this file.
 - Model inheritance (`inherit_from`) now accepts full keys and passes the `families` map — alias-style cards (`moonshot:latest`, `anthropic:claude-haiku-4-5`) resolve correctly.
 - Five payload formatters (OpenAI vision, Anthropic, Anthropic vision, TTS, Qwen) now honor `api_model_name`.
 - Anthropic formatters omit `temperature` when the model card sets it to `null` (required by Claude 5.x, which reject the parameter).
+- Image generation formatter omits `quality` / `response_format` when the model card sets them to `null` (required by `gpt-image-2`, which rejects both).
 - Demo notebook: silenced an upstream cosmetic pygame warning on Google Colab.
 
 ## [0.3.2] - 2026-11

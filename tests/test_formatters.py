@@ -64,6 +64,19 @@ def test_anthropic_formatters_omit_temperature_when_null(fmt):
     assert "temperature" not in payload
 
 
+def test_format_for_image_gen_omits_null_params(fmt):
+    payload = fmt._format_for_image_gen(
+        model_id="gpt-image-2", prompt="p", quality=None, response_format=None
+    )
+    assert "quality" not in payload
+    assert "response_format" not in payload
+    assert payload["n"] == 1
+
+    payload = fmt._format_for_image_gen(model_id="flux", prompt="p")
+    assert payload["quality"] == "standard"
+    assert payload["response_format"] == "b64_json"
+
+
 def test_format_for_openai_style(fmt):
     payload = fmt._format_for_openai_style(model_id="gpt-4o", messages=MESSAGES)
     assert payload["model"] == "gpt-4o"

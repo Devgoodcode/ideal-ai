@@ -273,7 +273,9 @@
       "api_key_name": "openai",
       "families": { "image_gen": "openai_image_gen_api" },
       "url_template": "https://api.openai.com/v1/images/generations",
-      "api_model_name": "gpt-image-2"
+      "api_model_name": "gpt-image-2",
+      "quality": null,
+      "response_format": null
     },
     "openai:dall-e-3": {
       "inherit_from": "openai:gpt-image-2",

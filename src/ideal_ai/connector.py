@@ -1201,10 +1201,16 @@ class IdealUniversalLLMConnector:
             "model": model_name,
             "prompt": context.get("prompt"),
             "n": min(max(1, context.get("num_images", 1)), 5),
-            "size": f"{context.get('width', 1024)}x{context.get('height', 1024)}",
-            "quality": "standard",
-            "response_format": context.get("response_format", "b64_json")
+            "size": f"{context.get('width', 1024)}x{context.get('height', 1024)}"
         }
+
+        quality = context.get("quality", "standard")
+        if quality is not None:
+            payload["quality"] = quality
+
+        response_format = context.get("response_format", "b64_json")
+        if response_format is not None:
+            payload["response_format"] = response_format
         
         if context.get("negative_prompt"):
             payload["negative_prompt"] = context.get("negative_prompt")
