@@ -50,6 +50,8 @@ venv.bak/
 examples/assets/*.m4a
 examples/assets/*.mp4
 examples/generated_image.png
+# sauf l'audio de démo pédagogique (committé, filet si le site hébergeur disparaît)
+!examples/demo_audio.m4a
 
 # ============================================================================
 # IDE & Editor Settings
