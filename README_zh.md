@@ -132,6 +132,21 @@ connector = IdealUniversalLLMConnector(
 response = connector.invoke("myprovider", "custom-model", messages)
 ```
 
+**本地服务器的用法完全相同**——mlx-serve、vLLM、llama.cpp 和 LM Studio 都提供 OpenAI 兼容 API：
+
+```python
+local_model = {
+    "mlx:qwen3.5-4b": {
+        "families": { "text": "openai_compatible" },
+        "url_template": "http://localhost:8080/v1/chat/completions"  # mlx-serve
+    }
+}
+connector = IdealUniversalLLMConnector(custom_models=local_model)
+response = connector.invoke("mlx", "qwen3.5-4b", messages)
+```
+
+默认端口：**mlx-serve** `8080`、**vLLM** `8000`、**llama.cpp** `8080`、**LM Studio** `1234`。Ollama 也提供 OpenAI 兼容的 `/v1` 端点。
+
 ### 语音转写（STT）
 
 ```python
@@ -361,7 +376,7 @@ jupyter notebook examples/demo_ideal_universal_connector.ipynb
 | 9️⃣ | **AI 代理与工作流** | 使用 **smolagents** 的自主代理 + LangChain / LangGraph |
 | 🔟 | **自定义解析器** | 处理专有 API 响应格式 |
 | 1️⃣1️⃣ | **调试模式** | 检查原始 API 负载和响应 |
-| 1️⃣2️⃣ | **交互式测试界面** | **额外功能**：适用于所有模态的一体化图形化仪表板 |
+| 1️⃣2️⃣ | **交互式测试界面** | **额外功能**：适用于所有模态与 AI 代理的一体化图形化仪表板 |
 | 1️⃣3️⃣ | **总结** | 下一步和致谢 |
 
 ---
@@ -385,7 +400,7 @@ response = connector.invoke(
 
 Ideal AI 的设计遵循 **「先用便宜的模型测试，之后再迁移到大模型」** 的工作流——非常适合学生和教学场景：
 
-1. **完全免费**：用 **Ollama** 在本地运行模型（`ollama:llama3.2`、`ollama:gemma3:12b`，图片生成用 `ollama:x/flux2-klein:4b`）——无需密钥，零费用。
+1. **完全免费**：用 **Ollama** 在本地运行模型（`ollama:llama3.2`、`ollama:gemma3:12b`，图片生成用 `ollama:x/flux2-klein:4b`）——无需密钥，零费用。其他本地服务器同样可用（**mlx-serve**、**vLLM**、**llama.cpp**、**LM Studio**）——见「运行时动态添加自定义模型」一节。
 2. **几乎免费的云端模型**：小模型花费极低——`openai:gpt-4o-mini`、`google:gemini-2.5-flash`、`deepseek:v4-flash`、`xiaomi:mimo-v2.6-flash`——以及通过 OpenRouter 使用**完全免费的模型**（`openrouter:nvidia/nemotron-3.5-lightning:free`、`openrouter:google/gemma-4-31b-it:free`）。
 3. **之后迁移到大模型**：代码只需更改 `model_id`——调用方式完全相同。
 

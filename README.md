@@ -136,6 +136,21 @@ connector = IdealUniversalLLMConnector(
 response = connector.invoke("myprovider", "custom-model", messages)
 ```
 
+**Local servers work the same way** — mlx-serve, vLLM, llama.cpp and LM Studio all speak the OpenAI-compatible API:
+
+```python
+local_model = {
+    "mlx:qwen3.5-4b": {
+        "families": { "text": "openai_compatible" },
+        "url_template": "http://localhost:8080/v1/chat/completions"  # mlx-serve
+    }
+}
+connector = IdealUniversalLLMConnector(custom_models=local_model)
+response = connector.invoke("mlx", "qwen3.5-4b", messages)
+```
+
+Default ports: **mlx-serve** `8080`, **vLLM** `8000`, **llama.cpp** `8080`, **LM Studio** `1234`. Ollama also exposes an OpenAI-compatible `/v1` endpoint.
+
 ### Dynamic Model Injection
 
 ```python
@@ -383,7 +398,7 @@ The demo notebook covers **13 comprehensive capabilities** in a structured, prog
 | 9️⃣ | **AI Agents & Workflows** | Autonomous agents with **smolagents** + LangChain / LangGraph |
 | 🔟 | **Custom Parsers** | Handle proprietary API response formats |
 | 1️⃣1️⃣ | **Debugging Mode** | Inspect raw API payloads & responses |
-| 1️⃣2️⃣ | **Interactive Testing Interface** | **Bonus**: All-in-one graphical dashboard for all modalities |
+| 1️⃣2️⃣ | **Interactive Testing Interface** | **Bonus**: All-in-one graphical dashboard for all modalities & agents |
 | 1️⃣3️⃣ | **Summary** | Next steps & Acknowledgments |
 
 ## 🔑 Environment Variables
@@ -459,7 +474,7 @@ These models are pre-registered in `config.json` for immediate use.
 
 Ideal AI is built for a **test-cheap, port-later** workflow — perfect for students and classrooms:
 
-1. **100% free**: run models locally with **Ollama** (`ollama:llama3.2`, `ollama:gemma3:12b`, image generation with `ollama:x/flux2-klein:4b`) — no key, no bill.
+1. **100% free**: run models locally with **Ollama** (`ollama:llama3.2`, `ollama:gemma3:12b`, image generation with `ollama:x/flux2-klein:4b`) — no key, no bill. Any other local server works too (**mlx-serve**, **vLLM**, **llama.cpp**, **LM Studio**) — see **Adding Custom Models at Runtime**.
 2. **Near-free cloud**: small models cost almost nothing — `openai:gpt-4o-mini`, `google:gemini-2.5-flash`, `deepseek:v4-flash`, `xiaomi:mimo-v2.6-flash` — and truly **free models** via OpenRouter (`openrouter:nvidia/nemotron-3.5-lightning:free`, `openrouter:google/gemma-4-31b-it:free`).
 3. **Port to big models later**: your code only changes the `model_id` — the call stays identical.
 
