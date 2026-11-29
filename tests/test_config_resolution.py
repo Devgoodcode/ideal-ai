@@ -251,6 +251,21 @@ def test_resolution_is_cached(connector):
     assert connector.resolve_model_config("openai", "gpt-4o", "text") is cfg
 
 
+def test_local_server_without_api_key():
+    c = IdealUniversalLLMConnector(
+        custom_models={
+            "mlx:local-model": {
+                "families": {"text": "openai_compatible"},
+                "url_template": "http://localhost:8080/v1/chat/completions",
+            }
+        }
+    )
+    cfg = c.resolve_model_config("mlx", "local-model", "text")
+    assert cfg["url"] == "http://localhost:8080/v1/chat/completions"
+    assert cfg["headers"] == {"Content-Type": "application/json"}
+    assert "Authorization" not in cfg["headers"]
+
+
 def test_list_available_families(connector):
     grouped = connector.list_available_families()
     assert "openai_compatible" in grouped["text"]
