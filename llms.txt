@@ -15,23 +15,22 @@ CONCEPT:
 - Level 2: Models = Assignment of families to specific models
 
 FAMILIES (Built-in Recipes):
-- "openai_compatible": OpenAI-style APIs (DeepSeek, Infomaniak, Azure, Moonshot, Zhipu, Baidu, MiniMax, Perplexity, HuggingFace, etc.)
-- "google_sdk_text": Google Gemini SDK integration
-- "google_sdk_vision": Google Gemini vision via SDK
+- "openai_compatible": OpenAI-style chat APIs (DeepSeek, Moonshot, Zhipu, Baidu, MiniMax, Perplexity, Mistral, xAI, Xiaomi, Alibaba-compatible, OpenRouter, local servers, etc.)
+- "openai_vision_compatible": OpenAI-style vision APIs (image analysis)
+- "google_sdk_text": Google Gemini SDK text
+- "google_sdk_vision": Google Gemini SDK vision
 - "ollama_text": Local Ollama text generation
 - "ollama_vision": Local Ollama vision analysis
-- "anthropic_api": Anthropic Claude via HTTP
+- "ollama_image_gen": Ollama local image generation (Flux, Z-image)
+- "anthropic_api": Anthropic Claude text via HTTP
 - "anthropic_vision_api": Anthropic Claude vision via HTTP
-- "alibaba_api": Alibaba Qwen text generation
-- "alibaba_image_gen": Alibaba Qwen image generation
+- "alibaba_api": Alibaba Qwen native text API
+- "alibaba_qwen_image_gen_max": Alibaba Qwen image generation
 - "alibaba_video_gen": Alibaba video generation with async polling
 - "huggingface_api": HuggingFace model router
-- "infomaniak_text": Infomaniak text models (OpenAI-compatible)
 - "infomaniak_whisper": Infomaniak Whisper STT with file upload & polling
-- "infomaniak_image_gen": Infomaniak image generation (Flux, SDXL)
 - "openai_tts_api": OpenAI Text-to-Speech (binary output)
-- "openai_image_gen_api": OpenAI DALL-E image generation
-- "ollama_image_gen": Ollama local image generation (Flux, Z-image)
+- "openai_image_gen_api": OpenAI-compatible image generation (OpenAI, Infomaniak Flux)
 
 EXTENSIBILITY:
 - Can register custom families at runtime
@@ -48,10 +47,11 @@ METHOD: __init__
 SIGNATURE:
   IdealUniversalLLMConnector(
     api_keys: dict[str, str | None],
+    ollama_url: str = "http://localhost:11434",
     custom_models: dict[str, dict] = None,
     custom_families: dict[str, dict] = None,
-    parsers: dict[str, callable] = None,
-    debug: bool = False
+    custom_aliases: dict[str, str] = None,
+    parsers: dict[str, callable] = None
   )
 
 PARAMETERS:
@@ -82,8 +82,14 @@ PARAMETERS:
     - Override default response parser for specific model
     - Callable signature: (raw_response: dict) -> str
     
-  debug (bool, default False):
-    - If True: prints formatted request/response payloads
+  ollama_url (str, default "http://localhost:11434"):
+    - Base URL of the local Ollama instance
+
+  custom_aliases (dict, optional):
+    - Format: {"provider:old_name": "provider:new_name"}
+    - Keeps legacy model names working (backward compatibility)
+
+  debug note: each invoke method accepts debug=True per call to print payloads
 
 RETURNS: IdealUniversalLLMConnector instance
 
@@ -210,7 +216,7 @@ DESCRIPTION:
 
 PARAMETERS:
   provider (str): Image generation provider (openai, infomaniak, alibaba, ollama)
-  model_id (str): Model (dall-e-3, flux-schnell, flux2, z-image, qwen-image-max)
+  model_id (str): Model (gpt-image-2, flux-schnell, flux2, z-image, qwen-image-3.0)
   prompt (str): Image description
   size (str, optional): Image dimensions (e.g., "1024x1024", "1280x720")
   quality (str, optional): Output quality (hd, standard)
@@ -381,6 +387,8 @@ USAGE_PATTERN:
 ---
 
 ## BUILT-IN MODELS (Config Reference)
+
+NOTE: Model cards evolve at each release (providers rename models over time). Legacy names stay available as aliases pointing to their successors — backward compatibility is guaranteed. The live catalog is `src/ideal_ai/config.json`.
 
 ### TEXT GENERATION
 
