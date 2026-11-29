@@ -2,7 +2,7 @@
 
 All notable changes to **ideal-ai** are documented in this file.
 
-## [Unreleased]
+## [0.4.0] - 2026-11-29
 
 ### Added
 
