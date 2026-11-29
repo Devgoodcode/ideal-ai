@@ -217,6 +217,8 @@ agent.run("Build a web scraper for news articles")
 
 Ideal AI fits perfectly into **LangGraph** nodes or **LangChain** workflows. No complex wrappers needed—just call it directly inside your nodes.
 
+> ✅ Both integrations (**smolagents** and **LangChain / LangGraph**) are demonstrated and tested live in the demo notebook (step 9️⃣) — re-verified at every release.
+
 ```python
 from ideal_ai import IdealUniversalLLMConnector
 from langgraph.graph import StateGraph
@@ -378,7 +380,7 @@ The demo notebook covers **13 comprehensive capabilities** in a structured, prog
 | 6️⃣ | **Video Generation** | Async video creation with Alibaba Wan  (auto-polling) |
 | 7️⃣ | **Runtime Injection** | Register custom models/providers on the fly |
 | 8️⃣ | **Conversational Memory** | Multi-turn chat history across providers |
-| 9️⃣ | **AI Agents** | Autonomous agents with **smolagents** |
+| 9️⃣ | **AI Agents & Workflows** | Autonomous agents with **smolagents** + LangChain / LangGraph |
 | 🔟 | **Custom Parsers** | Handle proprietary API response formats |
 | 1️⃣1️⃣ | **Debugging Mode** | Inspect raw API payloads & responses |
 | 1️⃣2️⃣ | **Interactive Testing Interface** | **Bonus**: All-in-one graphical dashboard for all modalities |

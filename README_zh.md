@@ -237,6 +237,8 @@ agent.run("请帮我构建一个新闻文章爬虫")
 
 Ideal AI 可直接在 **LangGraph** 节点或 **LangChain** 工作流中调用，无需复杂的封装器。
 
+> ✅ 两种集成（**smolagents** 与 **LangChain / LangGraph**）均在演示 notebook（第 9️⃣ 步）中有实测示例，每次发版都会重新验证。
+
 ```python
 from ideal_ai import IdealUniversalLLMConnector
 from langgraph.graph import StateGraph
@@ -356,7 +358,7 @@ jupyter notebook examples/demo_ideal_universal_connector.ipynb
 | 6️⃣ | **视频生成** | 使用阿里巴巴 Wan 的异步视频创建（自动轮询） |
 | 7️⃣ | **运行时注入** | 即时注册自定义模型/Provider |
 | 8️⃣ | **对话记忆** | 跨 Provider 的多轮聊天历史 |
-| 9️⃣ | **AI 代理** | 使用 **smolagents** 的自主代理 |
+| 9️⃣ | **AI 代理与工作流** | 使用 **smolagents** 的自主代理 + LangChain / LangGraph |
 | 🔟 | **自定义解析器** | 处理专有 API 响应格式 |
 | 1️⃣1️⃣ | **调试模式** | 检查原始 API 负载和响应 |
 | 1️⃣2️⃣ | **交互式测试界面** | **额外功能**：适用于所有模态的一体化图形化仪表板 |
