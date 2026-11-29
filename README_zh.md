@@ -147,6 +147,8 @@ response = connector.invoke("mlx", "qwen3.5-4b", messages)
 
 默认端口：**mlx-serve** `8080`、**vLLM** `8000`、**llama.cpp** `8080`、**LM Studio** `1234`。Ollama 也提供 OpenAI 兼容的 `/v1` 端点。
 
+**如何选择 OpenRouter 模型** — 浏览 [openrouter.ai/models](https://openrouter.ai/models)，复制模型 id（例如 `deepseek/deepseek-chat-v3-0324:free`），照上面的方式注册（`url_template` 用 `"https://openrouter.ai/api/v1/chat/completions"`）。也可以直接调用 `openrouter:auto`——它会自动为每个请求挑选最合适的模型。
+
 ### 语音转写（STT）
 
 ```python

@@ -151,6 +151,8 @@ response = connector.invoke("mlx", "qwen3.5-4b", messages)
 
 Default ports: **mlx-serve** `8080`, **vLLM** `8000`, **llama.cpp** `8080`, **LM Studio** `1234`. Ollama also exposes an OpenAI-compatible `/v1` endpoint.
 
+**Choosing an OpenRouter model** — browse [openrouter.ai/models](https://openrouter.ai/models), copy the model id (e.g. `deepseek/deepseek-chat-v3-0324:free`) and register it exactly like above with `url_template: "https://openrouter.ai/api/v1/chat/completions"`. Or simply call `openrouter:auto` — it picks the best model for each request automatically.
+
 ### Dynamic Model Injection
 
 ```python
