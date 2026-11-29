@@ -27,6 +27,7 @@ All notable changes to **ideal-ai** are documented in this file.
 
 ### Fixed
 
+- Cards with a declared but missing API key no longer send `Bearer None` — the `Authorization` header is omitted (clearer errors, consistent with key-less local servers).
 - Local servers without an API key now work: `openai_compatible` skips the `Authorization` header when no key is declared (mlx-serve, vLLM, llama.cpp, LM Studio — verified live on mlx-serve and vLLM).
 - Model inheritance (`inherit_from`) now accepts full keys and passes the `families` map — alias-style cards (`moonshot:latest`, `anthropic:claude-haiku-4-5`) resolve correctly.
 - Five payload formatters (OpenAI vision, Anthropic, Anthropic vision, TTS, Qwen) now honor `api_model_name`.

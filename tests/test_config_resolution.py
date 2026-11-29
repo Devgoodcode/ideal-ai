@@ -266,6 +266,22 @@ def test_local_server_without_api_key():
     assert "Authorization" not in cfg["headers"]
 
 
+def test_missing_api_key_omits_auth_header():
+    c = IdealUniversalLLMConnector(
+        api_keys={},
+        custom_models={
+            "acme:chat": {
+                "families": {"text": "openai_compatible"},
+                "url_template": "https://api.acme.test/chat",
+                "api_key_name": "acme",
+            }
+        },
+    )
+    cfg = c.resolve_model_config("acme", "chat", "text")
+    assert "Authorization" not in cfg["headers"]
+    assert cfg["headers"] == {"Content-Type": "application/json"}
+
+
 def test_list_available_families(connector):
     grouped = connector.list_available_families()
     assert "openai_compatible" in grouped["text"]

@@ -463,7 +463,7 @@ class IdealUniversalLLMConnector:
                 model_cfg["headers"] = {
                     k: string.Template(v).substitute(vars_dict)
                     for k, v in headers_tpl.items()
-                    if "api_key" not in v or "api_key" in vars_dict
+                    if "api_key" not in v or vars_dict.get("api_key")
                 }
         except KeyError as e:
             raise ValueError(f"Missing template variable for '{key}': ${e.args[0]}.")
