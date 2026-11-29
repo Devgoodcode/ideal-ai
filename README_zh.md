@@ -252,7 +252,7 @@ agent.run("请帮我构建一个新闻文章爬虫")
 
 Ideal AI 可直接在 **LangGraph** 节点或 **LangChain** 工作流中调用，无需复杂的封装器。
 
-> ✅ 两种集成（**smolagents** 与 **LangChain / LangGraph**）均在演示 notebook（第 9️⃣ 步）中有实测示例，每次发版都会重新验证。
+> ✅ 两种集成（**smolagents** 与 **LangChain / LangGraph**）均在演示 notebook（第 🔟 步）中有实测示例，每次发版都会重新验证。
 
 ```python
 from ideal_ai import IdealUniversalLLMConnector
@@ -372,9 +372,9 @@ jupyter notebook examples/demo_ideal_universal_connector.ipynb
 | 5️⃣ | **语音合成（TTS）** | 使用 OpenAI 的自然文本转语音 |
 | 6️⃣ | **视频生成** | 使用阿里巴巴 Wan 的异步视频创建（自动轮询） |
 | 7️⃣ | **运行时注入** | 即时注册自定义模型/Provider |
-| 8️⃣ | **对话记忆** | 跨 Provider 的多轮聊天历史 |
-| 9️⃣ | **AI 代理与工作流** | 使用 **smolagents** 的自主代理 + LangChain / LangGraph |
-| 🔟 | **自定义解析器** | 处理专有 API 响应格式 |
+| 8️⃣ | **自定义解析器** | 处理专有 API 响应格式 |
+| 9️⃣ | **对话记忆** | 跨 Provider 的多轮聊天历史 |
+| 🔟 | **AI 代理与工作流** | 使用 **smolagents** 的自主代理 + LangChain / LangGraph |
 | 1️⃣1️⃣ | **调试模式** | 检查原始 API 负载和响应 |
 | 1️⃣2️⃣ | **交互式测试界面** | **额外功能**：适用于所有模态与 AI 代理的一体化图形化仪表板 |
 | 1️⃣3️⃣ | **总结** | 下一步和致谢 |
@@ -446,6 +446,7 @@ logging.basicConfig(level=logging.DEBUG)  # 完整技术细节
 | HTTP `401` / `402` / `429` | 服务商**账号**问题（余额不足、配额用尽） | 充值 / 检查服务商控制台——连接器本身工作正常 |
 | HTTP `404` + "model not found" | 服务商已下线该模型名称 | 查看服务商的 `/models` 列表；上文的旧名称已自动做别名 |
 | `invalid temperature`（或 "deprecated"） | 部分模型限制 `temperature`（Kimi = `1`，Claude 5.x = 不接受） | 内置卡片已处理；自定义卡片请设 `"temperature": 1` 或 `null` |
+| `Error in code parsing`（CodeAgent） | 模型用自然语言回答而不是代码块 | 为 CodeAgent 选用适配代码的模型（gpt-4o、claude、kimi、deepseek） |
 | `The selected size is invalid`（图片生成） | 服务商限制图片尺寸（如 flux-schnell：`1024x1024`、`1792x1024`、`1024x1792`） | 使用可接受的尺寸 |
 
 ---

@@ -232,7 +232,7 @@ agent.run("Build a web scraper for news articles")
 
 Ideal AI fits perfectly into **LangGraph** nodes or **LangChain** workflows. No complex wrappers needed—just call it directly inside your nodes.
 
-> ✅ Both integrations (**smolagents** and **LangChain / LangGraph**) are demonstrated and tested live in the demo notebook (step 9️⃣) — re-verified at every release.
+> ✅ Both integrations (**smolagents** and **LangChain / LangGraph**) are demonstrated and tested live in the demo notebook (step 🔟) — re-verified at every release.
 
 ```python
 from ideal_ai import IdealUniversalLLMConnector
@@ -394,9 +394,9 @@ The demo notebook covers **13 comprehensive capabilities** in a structured, prog
 | 5️⃣ | **Speech Synthesis (TTS)** | Natural text-to-speech with OpenAI |
 | 6️⃣ | **Video Generation** | Async video creation with Alibaba Wan  (auto-polling) |
 | 7️⃣ | **Runtime Injection** | Register custom models/providers on the fly |
-| 8️⃣ | **Conversational Memory** | Multi-turn chat history across providers |
-| 9️⃣ | **AI Agents & Workflows** | Autonomous agents with **smolagents** + LangChain / LangGraph |
-| 🔟 | **Custom Parsers** | Handle proprietary API response formats |
+| 8️⃣ | **Custom Parsers** | Handle proprietary API response formats |
+| 9️⃣ | **Conversational Memory** | Multi-turn chat history across providers |
+| 🔟 | **AI Agents & Workflows** | Autonomous agents with **smolagents** + LangChain / LangGraph |
 | 1️⃣1️⃣ | **Debugging Mode** | Inspect raw API payloads & responses |
 | 1️⃣2️⃣ | **Interactive Testing Interface** | **Bonus**: All-in-one graphical dashboard for all modalities & agents |
 | 1️⃣3️⃣ | **Summary** | Next steps & Acknowledgments |
@@ -520,6 +520,7 @@ For raw payloads and API responses, use `debug=True` on any call (see Debugging 
 | HTTP `401` / `402` / `429` | **Account** problem at the provider (no credits, quota exceeded) | Recharge / check the provider's console — the connector is working |
 | HTTP `404` + "model not found" | The model name was retired by the provider | Check the provider's `/models` list; legacy names above are aliased automatically |
 | `invalid temperature` (or "deprecated") | Some models restrict `temperature` (Kimi = `1`, Claude 5.x = none) | Built-in cards already handle it; for custom cards set `"temperature": 1` or `null` |
+| `Error in code parsing` (CodeAgent) | The model answers in prose instead of code blocks | Use a code-agent-friendly model for CodeAgent (gpt-4o, claude, kimi, deepseek) |
 | `The selected size is invalid` (image gen) | Providers restrict image sizes (e.g. flux-schnell: `1024x1024`, `1792x1024`, `1024x1792`) | Use one of the accepted sizes |
 
 ---
