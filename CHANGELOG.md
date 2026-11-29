@@ -27,6 +27,7 @@ All notable changes to **ideal-ai** are documented in this file.
 
 ### Fixed
 
+- Local servers without an API key now work: `openai_compatible` skips the `Authorization` header when no key is declared (mlx-serve, vLLM, llama.cpp, LM Studio — verified live on mlx-serve and vLLM).
 - Model inheritance (`inherit_from`) now accepts full keys and passes the `families` map — alias-style cards (`moonshot:latest`, `anthropic:claude-haiku-4-5`) resolve correctly.
 - Five payload formatters (OpenAI vision, Anthropic, Anthropic vision, TTS, Qwen) now honor `api_model_name`.
 - Anthropic formatters omit `temperature` when the model card sets it to `null` (required by Claude 5.x, which reject the parameter).
