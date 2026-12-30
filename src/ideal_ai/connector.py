@@ -446,6 +446,8 @@ class IdealUniversalLLMConnector:
         api_key_name = model_cfg.get("api_key_name")
         if api_key_name:
             api_key = self.api_keys.get(api_key_name)
+            if model_cfg.get("requires_api_key") and (not isinstance(api_key, str) or not api_key.strip()):
+                raise ValueError(f"API key '{api_key_name}' is required for '{key}'.")
             if not api_key:
                 self.logger.warning(f"API key '{api_key_name}' not provided for '{key}'.")
             vars_dict["api_key"] = api_key
