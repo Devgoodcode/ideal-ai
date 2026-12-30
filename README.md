@@ -106,6 +106,8 @@ The following providers are pre-registered in `config.json` for immediate use.
 | **xAI** | ✅<br><small>Grok 4, Grok 4.7</small> | - | - | - | - | - |
 | **Xiaomi** | ✅<br><small>MiMo-V2.6-Flash, V2.6-Pro</small> | ✅<br><small>MiMo-V2.6-Flash, V2.6-Pro</small> | - | - | - | - |
 | **OpenRouter** | ✅<br><small>auto, 470+ models (incl. free)</small> | - | - | - | - | - |
+| **Cheaper Inference** | ✅<br><small>gpt-4o-mini</small> | - | - | - | - | - |
+| **FreeAI** | ✅<br><small>Auto chat, coding, reasoning</small> | - | - | - | - | - |
 
 
 ## 📚 Advanced Usage
@@ -152,6 +154,26 @@ response = connector.invoke("mlx", "qwen3.5-4b", messages)
 Default ports: **mlx-serve** `8080`, **vLLM** `8000`, **llama.cpp** `8080`, **LM Studio** `1234`. Ollama also exposes an OpenAI-compatible `/v1` endpoint.
 
 **Choosing an OpenRouter model** — browse [openrouter.ai/models](https://openrouter.ai/models), copy the model id (e.g. `deepseek/deepseek-chat-v3-0324:free`) and register it exactly like above with `url_template: "https://openrouter.ai/api/v1/chat/completions"`. Or simply call `openrouter:auto` — it picks the best model for each request automatically.
+
+### Selecting a text route
+
+Use `cheaperinference` to run `gpt-4o-mini` through [Cheaper Inference](https://www.cheaperinference.com/docs) with paid usage. Selecting `openai` for the same model still calls OpenAI. [FreeAI](https://www.freeai.com/docs) selects a backend per request. Some providers may train on inputs, so [review the data policy](https://www.freeai.com/privacy) before sending code or sensitive text.
+
+Pass the selected provider's key explicitly. These entries set `requires_api_key` to reject a missing or blank key before sending the prompt.
+
+```python
+import os
+from ideal_ai import IdealUniversalLLMConnector
+
+provider, model = "freeai", "auto/chat:free"
+# For the paid route, use provider, model = "cheaperinference", "gpt-4o-mini"
+connector = IdealUniversalLLMConnector(api_keys={
+    "freeai": os.getenv("FREEAI_API_KEY"),
+    "cheaperinference": os.getenv("CHEAPER_INFERENCE_API_KEY"),
+})
+messages = [{"role": "user", "content": "Why does ice float?"}]
+print(connector.invoke(provider, model, messages)["text"])
+```
 
 ### Dynamic Model Injection
 
@@ -418,6 +440,8 @@ MISTRAL_API_KEY=...
 XAI_API_KEY=...
 XIAOMI_API_KEY=...
 OPENROUTER_API_KEY=...
+CHEAPER_INFERENCE_API_KEY=...
+FREEAI_API_KEY=...
 OLLAMA_URL=http://localhost:11434
 ```
 
@@ -444,6 +468,8 @@ These models are pre-registered in `config.json` for immediate use.
 - **xAI**: `grok-4-0709`, `grok-4.7`
 - **Xiaomi**: `mimo-v2.6-flash`, `mimo-v2.6-pro`
 - **OpenRouter**: `auto` (smart router), `google/gemma-4-31b-it:free`, `openai/gpt-4o-mini` — and 470+ more at runtime
+- **Cheaper Inference**: `gpt-4o-mini`
+- **FreeAI**: `auto/chat:free`, `auto/coding:free`, `auto/reasoning:free`
 
 ### Vision/Multimodal
 - **OpenAI**: `gpt-4o-mini`, `gpt-4o`, `gpt-5.5`

@@ -515,6 +515,30 @@
       "url_template": "https://router.huggingface.co/v1/chat/completions",
       "api_model_name": "openai/gpt-oss-120b:fastest"
     },
+    "cheaperinference:gpt-4o-mini": {
+      "api_key_name": "cheaperinference",
+      "requires_api_key": true,
+      "families": { "text": "openai_compatible" },
+      "url_template": "https://api.cheaperinference.com/v1/chat/completions"
+    },
+    "freeai:auto/chat:free": {
+      "api_key_name": "freeai",
+      "requires_api_key": true,
+      "families": { "text": "openai_compatible" },
+      "url_template": "https://www.freeai.com/api/v1/chat/completions"
+    },
+    "freeai:auto/coding:free": {
+      "api_key_name": "freeai",
+      "requires_api_key": true,
+      "families": { "text": "openai_compatible" },
+      "url_template": "https://www.freeai.com/api/v1/chat/completions"
+    },
+    "freeai:auto/reasoning:free": {
+      "api_key_name": "freeai",
+      "requires_api_key": true,
+      "families": { "text": "openai_compatible" },
+      "url_template": "https://www.freeai.com/api/v1/chat/completions"
+    },
     "openrouter:auto": {
       "api_key_name": "openrouter",
       "families": { "text": "openai_compatible" },
